@@ -1,0 +1,257 @@
+[
+  {
+    "name": "edge_two_walls_vapor_wall1_only",
+    "solver": "Solvers.Mixture.MixtureSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL2E",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "PROPERTIES": "PSYSTEM",
+      "WBOILINGN": 1,
+      "WBOILINGXSUB": -0.2,
+      "VOID": "BESTION",
+      "THERMALNONEQ": "MRM",
+      "THERMALRELAX": "HOMOGENEOUS",
+      "CBT": "BIASI",
+      "CBTELEVATION": 2.5,
+      "BTHTM": "VAPOR"
+    },
+    "options": {
+      "SSCONVP": 10,
+      "RELAXPM": 0.8,
+      "RELAXHM": 0.8
+    },
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 110000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          8.0,
+          20.3,
+          0.2,
+          0.35
+        ]
+      }
+    ]
+  },
+  {
+    "name": "edge_two_walls_dougall_wall1_only",
+    "solver": "Solvers.Mixture.MixtureSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL2E",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "PROPERTIES": "PSYSTEM",
+      "WBOILINGN": 1,
+      "WBOILINGXSUB": -0.2,
+      "VOID": "BESTION",
+      "THERMALNONEQ": "MRM",
+      "THERMALRELAX": "HOMOGENEOUS",
+      "CBT": "BIASI",
+      "CBTELEVATION": 2.5,
+      "BTHTM": "DOUGALL"
+    },
+    "options": {
+      "SSCONVP": 10,
+      "RELAXPM": 0.8,
+      "RELAXHM": 0.8
+    },
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 110000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          8.0,
+          20.3,
+          0.2,
+          0.35
+        ]
+      }
+    ]
+  },
+  {
+    "name": "edge_one_wall_dougall",
+    "solver": "Solvers.Mixture.MixtureSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL2E",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "PROPERTIES": "PSYSTEM",
+      "WBOILINGN": 1,
+      "WBOILINGXSUB": -0.2,
+      "VOID": "BESTION",
+      "THERMALNONEQ": "MRM",
+      "THERMALRELAX": "HOMOGENEOUS",
+      "CBT": "BIASI",
+      "CBTELEVATION": 2.5,
+      "BTHTM": "DOUGALL"
+    },
+    "options": {
+      "SSCONVP": 10,
+      "RELAXPM": 0.8,
+      "RELAXHM": 0.8
+    },
+    "geometry": {
+      "PERIM": [
+        0.0276
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 110000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          8.0,
+          21.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "edge_superheated_steady_at_hg",
+    "solver": "Solvers.Mixture.MixtureSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 2784589.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "edge_superheated_steady_above",
+    "solver": "Solvers.Mixture.MixtureSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 2884600.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "edge_superheated_transient",
+    "solver": "Solvers.Mixture.MixtureSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "options": {
+      "TSTEP": 0.5
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1200000.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "TIME": 1.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 3000000.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  }
+]

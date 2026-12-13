@@ -30,8 +30,15 @@ function runTarget(target)
 %   - "mixture-options-2": the cases of cases/mixture-options-2.json, a second
 %     round for the Mixture solver (EPRI friction at a low pressure, the
 %     Saha-Zuber vapor quality at low powers, two walls past the boiling
-%     transition with each post-transition model), run with ContinueOnError.
-%     The four last targets record a failing case in failures.json and go on
+%     transition with each post-transition model), run with ContinueOnError;
+%   - "edge-cases": the cases of cases/edge-cases.json, six Mixture cases at
+%     the edge of what the solver is expected to run (an inlet enthalpy at and
+%     above the saturated vapor enthalpy, steady and transient, and two walls
+%     with the DOUGALL post-transition model while the second wall is never
+%     past the boiling transition, with a VAPOR case and a one-wall DOUGALL
+%     case as controls), run with ContinueOnError because a failure is an
+%     expected answer there.
+%     The five last targets record a failing case in failures.json and go on
 %     (see runCases).
 %
 %   The accepted names are listed by knownTargets, and every one of them has
@@ -83,6 +90,9 @@ switch target
     case "mixture-options-2"
         runCases("cases/mixture-options-2.json", "upstream/openstream", ...
             "results/mixture-options-2", ContinueOnError = true);
+    case "edge-cases"
+        runCases("cases/edge-cases.json", "upstream/openstream", ...
+            "results/edge-cases", ContinueOnError = true);
 end
 
 end

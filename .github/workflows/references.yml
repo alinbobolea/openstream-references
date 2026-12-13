@@ -18,6 +18,7 @@ on:
           - bennett1967
           - groeneveld2019
           - mixture-options-2
+          - edge-cases
         default: tutorial1
 
 jobs:
