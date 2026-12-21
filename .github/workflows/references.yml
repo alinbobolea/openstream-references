@@ -19,6 +19,7 @@ on:
           - groeneveld2019
           - mixture-options-2
           - edge-cases
+          - two-fluid-options
         default: tutorial1
 
 jobs:

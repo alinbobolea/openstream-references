@@ -53,22 +53,37 @@ function derived = exportDerived(solver, opts)
 %   recorded. No error of a method stops the export. Warnings are switched
 %   off during the export and restored after it. The summary is printed.
 %
+%   Partners. A method of one phase that takes the other phase (inputs named
+%   liquid or vapor) is called when opts.partners pairs the root of the state
+%   with the root of the other phase: a two-column string array, each row two
+%   root names whose elements of the same index belong together (in both
+%   directions), for example ["liquidInit" "vaporInit"; "liquid" "vapor"].
+%   The element of the partner root with the same index is given as the input.
+%   Without partners (the default) such a method is not called and is listed.
+%
 %   Name-value options (for the tests of this function): includePrefixes
 %   (default "Solvers."), excludedClasses (default "Solvers.AbstractField"),
-%   objectClasses (default ["Solvers.AbstractField" "Solvers.AbstractPhase"]).
+%   objectClasses (default ["Solvers.AbstractField" "Solvers.AbstractPhase"]),
+%   partners (default none).
 
 arguments
     solver (1,1)
     opts.includePrefixes (1,:) string = "Solvers."
     opts.excludedClasses (1,:) string = "Solvers.AbstractField"
     opts.objectClasses (1,:) string = ["Solvers.AbstractField" "Solvers.AbstractPhase"]
+    opts.partners (:,2) string = strings(0, 2)
 end
 
 warningState = warning('off', 'all');
 restoreWarnings = onCleanup(@() warning(warningState));
 
+partnerInputs = strings(1, 0);
+if ~isempty(opts.partners)
+    partnerInputs = ["liquid" "vapor"];
+end
 config = struct('includePrefixes', opts.includePrefixes, ...
-    'excludedClasses', opts.excludedClasses, 'objectClasses', opts.objectClasses);
+    'excludedClasses', opts.excludedClasses, 'objectClasses', opts.objectClasses, ...
+    'partnerInputs', partnerInputs);
 
 derived = struct();
 derived.methods = struct('class', {}, 'name', {}, 'inputNames', {}, ...
@@ -81,7 +96,8 @@ for rootName = rootNames(solver, config)
     previous = [];
     for k = 1:numel(objects)
         obj = objects(k);
-        [state, methods, twall] = oneObject(obj, previous, [], config);
+        partner = partnerOf(solver, rootName, k, opts.partners);
+        [state, methods, twall] = oneObject(obj, previous, [], config, partner);
         [seenClasses, derived.methods] = addMethods(seenClasses, derived.methods, ...
             class(obj), methods);
 
@@ -107,6 +123,23 @@ end
 
 printSummary(derived);
 
+end
+
+function partner = partnerOf(solver, rootName, index, partners)
+% The element of the partner root with the same index, or [] when the root has
+% no partner (or the partner has fewer elements).
+partner = [];
+for row = 1:size(partners, 1)
+    for side = 1:2
+        if partners(row, side) == rootName
+            other = readProperty(solver, partners(row, 3 - side));
+            if ~isempty(other) && isobject(other) && numel(other) >= index
+                partner = other(index);
+                return
+            end
+        end
+    end
+end
 end
 
 function names = rootNames(solver, config)
@@ -165,9 +198,13 @@ catch
 end
 end
 
-function [state, methods, twall] = oneObject(obj, previous, context, config)
+function [state, methods, twall] = oneObject(obj, previous, context, config, partner)
 % The four structs of one object, the list of its methods, and its TWALL.
-% PREVIOUS is the state struct of the previous stored state, or [].
+% PREVIOUS is the state struct of the previous stored state, or []; PARTNER is the
+% other phase of the same stored state, or [] (the default).
+if nargin < 5
+    partner = [];
+end
 methods = describeMethods(obj, config);
 if isempty(context)
     context = struct('twall', {[]}, 'nz', numberOfNodes(obj, NaN));
@@ -192,7 +229,8 @@ for index = order
         continue
     end
     name = method.name;
-    [value, id, message, byNode] = callMethod(obj, method, previous, twall, context.nz);
+    [value, id, message, byNode] = callMethod(obj, method, previous, twall, ...
+        context.nz, partner);
     values.(name) = value;
     errorId.(name) = id;
     errorMessage.(name) = message;
@@ -220,7 +258,7 @@ mc = metaclass(obj);
 shortName = regexprep(mc.Name, '^.*\.', '');
 list = struct('class', {}, 'name', {}, 'inputNames', {}, 'outputNames', {}, ...
     'exported', {}, 'reason', {});
-provided = ["twall" "UPold" "MCTold"];
+provided = ["twall" "UPold" "MCTold" config.partnerInputs];
 omitted = ["zIdx" "skipAdjustments"];
 
 for k = 1:numel(mc.MethodList)
@@ -257,7 +295,7 @@ for k = 1:numel(mc.MethodList)
 end
 end
 
-function [value, id, message, byNode] = callMethod(obj, method, previous, twall, nz)
+function [value, id, message, byNode] = callMethod(obj, method, previous, twall, nz, partner)
 % One method of one state: its value, error identifier, message, and whether
 % it was built node by node.
 value = [];
@@ -265,7 +303,7 @@ id = '';
 message = '';
 byNode = false;
 
-[args, id, message] = givenInputs(method, previous, twall);
+[args, id, message] = givenInputs(method, previous, twall, partner);
 if ~isempty(id)
     return
 end
@@ -294,7 +332,7 @@ catch wholeError
 end
 end
 
-function [args, id, message] = givenInputs(method, previous, twall)
+function [args, id, message] = givenInputs(method, previous, twall, partner)
 % The inputs of a call, in declared order, without trailing zIdx and
 % skipAdjustments; id and message say why they cannot be given.
 args = {};
@@ -313,6 +351,13 @@ for k = 1:numel(names)
                 return
             end
             args{end+1} = twall; %#ok<AGROW>
+        case {"liquid", "vapor"}
+            if isempty(partner)
+                id = 'References:NoPartner';
+                message = 'the state has no other phase to give';
+                return
+            end
+            args{end+1} = partner; %#ok<AGROW>
         case {"UPold", "MCTold"}
             field = extractBefore(names(k), "old");
             if isempty(previous)

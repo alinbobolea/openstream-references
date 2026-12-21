@@ -99,7 +99,15 @@ function solveExportAndSave(c, inputSet, root, outputDir)
     @() constructAndSolve(c.solver, inputSet), root);
 result = exportSolver(solver, c);
 result.coverage = coverage;
-[derived, coverageDerived] = runProfiled(@() exportDerived(solver), root);
+% The methods of one phase that take the other phase are called for the two-fluid
+% solver, with the other phase of the same stored state.
+if isa(solver, 'Solvers.TwoFluid.TwoFluidSolver')
+    partners = ["liquidInit" "vaporInit"; "liquid" "vapor"];
+else
+    partners = strings(0, 2);
+end
+[derived, coverageDerived] = runProfiled( ...
+    @() exportDerived(solver, partners = partners), root);
 result.derived = toPlain(derived);
 result.coverageDerived = coverageDerived; %#ok<STRNU> saved below
 % The direct calls of the Mixture classes that the solve never makes, with their

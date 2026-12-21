@@ -1,0 +1,3843 @@
+[
+  {
+    "name": "tf_baseline",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp"
+  },
+  {
+    "name": "tf_enum_momentliquid_mixture",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "MIXTURE"
+    }
+  },
+  {
+    "name": "tf_enum_momentliquid_slip",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP"
+    }
+  },
+  {
+    "name": "tf_enum_momentgas_mixture",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTGAS": "MIXTURE"
+    }
+  },
+  {
+    "name": "tf_enum_momentgas_slip",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTGAS": "SLIP"
+    }
+  },
+  {
+    "name": "tf_enum_locrelvel_scaled",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "LOCRELVEL": "SCALED"
+    }
+  },
+  {
+    "name": "tf_enum_locrelvel_drift",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "LOCRELVEL": "DRIFT"
+    }
+  },
+  {
+    "name": "tf_enum_locrelvel_simple",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "LOCRELVEL": "SIMPLE"
+    }
+  },
+  {
+    "name": "tf_enum_intnu_constant",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "INTNU": "CONSTANT"
+    }
+  },
+  {
+    "name": "tf_enum_intnu_ranzmarshall",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "INTNU": "RANZMARSHALL"
+    }
+  },
+  {
+    "name": "tf_enum_inttransh_saturated",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "INTTRANSH": "SATURATED"
+    }
+  },
+  {
+    "name": "tf_enum_dropdrag_constant",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "DROPDRAG": "CONSTANT"
+    }
+  },
+  {
+    "name": "tf_enum_dropdrag_stokes",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "DROPDRAG": "STOKES"
+    }
+  },
+  {
+    "name": "tf_enum_dropdrag_distorded",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "DROPDRAG": "DISTORDED"
+    }
+  },
+  {
+    "name": "tf_enum_bubbledrag_constant",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "BUBBLEDRAG": "CONSTANT"
+    }
+  },
+  {
+    "name": "tf_enum_bubbledrag_viscous",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "BUBBLEDRAG": "VISCOUS"
+    }
+  },
+  {
+    "name": "tf_enum_bubbledrag_distorded",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "BUBBLEDRAG": "DISTORDED"
+    }
+  },
+  {
+    "name": "tf_enum_properties_psystem",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "PROPERTIES": "PSYSTEM"
+    }
+  },
+  {
+    "name": "tf_enum_void_slip",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "VOID": "SLIP"
+    }
+  },
+  {
+    "name": "tf_enum_void_bestion",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "VOID": "BESTION"
+    }
+  },
+  {
+    "name": "tf_enum_void_epri",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "VOID": "EPRI"
+    }
+  },
+  {
+    "name": "tf_enum_tpfm_slip",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "TPFM": "SLIP"
+    }
+  },
+  {
+    "name": "tf_enum_tpfm_epri",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "TPFM": "EPRI"
+    }
+  },
+  {
+    "name": "tf_enum_thermalnoneq_equilibrium",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "THERMALNONEQ": "EQUILIBRIUM"
+    }
+  },
+  {
+    "name": "tf_enum_thermalnoneq_sahazuber",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "THERMALNONEQ": "SAHAZUBER"
+    }
+  },
+  {
+    "name": "tf_enum_thermalnoneq_epri",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "THERMALNONEQ": "EPRI"
+    }
+  },
+  {
+    "name": "tf_enum_thermalnoneq_mrm",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "THERMALNONEQ": "MRM"
+    }
+  },
+  {
+    "name": "tf_enum_thermalrelax_fourierx",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "THERMALNONEQ": "MRM",
+      "THERMALRELAX": "FOURIERX"
+    }
+  },
+  {
+    "name": "tf_enum_thermalrelax_timex",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "THERMALNONEQ": "MRM",
+      "THERMALRELAX": "TIMEX"
+    }
+  },
+  {
+    "name": "tf_enum_thermalrelax_void",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "THERMALNONEQ": "MRM",
+      "THERMALRELAX": "VOID"
+    }
+  },
+  {
+    "name": "tf_enum_thermalrelax_homogeneous",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "THERMALNONEQ": "MRM",
+      "THERMALRELAX": "HOMOGENEOUS"
+    }
+  },
+  {
+    "name": "tf_enum_thermalrelax_fourier",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "THERMALNONEQ": "MRM",
+      "THERMALRELAX": "FOURIER"
+    }
+  },
+  {
+    "name": "tf_pair_01",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "FULL",
+      "MOMENTGAS": "FULL",
+      "LOCRELVEL": "AREAMEAN",
+      "INTNU": "RELAXATION",
+      "INTTRANSH": "BULK",
+      "DROPDRAG": "VISCOUS",
+      "BUBBLEDRAG": "CONSTANT",
+      "PROPERTIES": "PSYSTEM"
+    }
+  },
+  {
+    "name": "tf_pair_02",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "MIXTURE",
+      "MOMENTGAS": "MIXTURE",
+      "LOCRELVEL": "SCALED",
+      "INTNU": "CONSTANT",
+      "INTTRANSH": "SATURATED",
+      "DROPDRAG": "CONSTANT",
+      "BUBBLEDRAG": "CONSTANT",
+      "PROPERTIES": "SATURATED"
+    }
+  },
+  {
+    "name": "tf_pair_03",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "MIXTURE",
+      "MOMENTGAS": "SLIP",
+      "LOCRELVEL": "DRIFT",
+      "INTNU": "RANZMARSHALL",
+      "INTTRANSH": "BULK",
+      "DROPDRAG": "STOKES",
+      "BUBBLEDRAG": "DISTORDED",
+      "PROPERTIES": "PSYSTEM"
+    }
+  },
+  {
+    "name": "tf_pair_04",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "FULL",
+      "MOMENTGAS": "FULL",
+      "LOCRELVEL": "SIMPLE",
+      "INTNU": "CONSTANT",
+      "INTTRANSH": "SATURATED",
+      "DROPDRAG": "DISTORDED",
+      "BUBBLEDRAG": "DISTORDED",
+      "PROPERTIES": "SATURATED"
+    }
+  },
+  {
+    "name": "tf_pair_05",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "MIXTURE",
+      "LOCRELVEL": "SIMPLE",
+      "INTNU": "RELAXATION",
+      "INTTRANSH": "BULK",
+      "DROPDRAG": "CONSTANT",
+      "BUBBLEDRAG": "STOKES",
+      "PROPERTIES": "PSYSTEM"
+    }
+  },
+  {
+    "name": "tf_pair_06",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "FULL",
+      "MOMENTGAS": "SLIP",
+      "LOCRELVEL": "AREAMEAN",
+      "INTNU": "RANZMARSHALL",
+      "INTTRANSH": "SATURATED",
+      "DROPDRAG": "VISCOUS",
+      "BUBBLEDRAG": "STOKES",
+      "PROPERTIES": "SATURATED"
+    }
+  },
+  {
+    "name": "tf_pair_07",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "FULL",
+      "MOMENTGAS": "MIXTURE",
+      "LOCRELVEL": "SCALED",
+      "INTNU": "RANZMARSHALL",
+      "INTTRANSH": "BULK",
+      "DROPDRAG": "DISTORDED",
+      "BUBBLEDRAG": "VISCOUS",
+      "PROPERTIES": "PSYSTEM"
+    }
+  },
+  {
+    "name": "tf_pair_08",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "FULL",
+      "LOCRELVEL": "DRIFT",
+      "INTNU": "RELAXATION",
+      "INTTRANSH": "SATURATED",
+      "DROPDRAG": "STOKES",
+      "BUBBLEDRAG": "VISCOUS",
+      "PROPERTIES": "SATURATED"
+    }
+  },
+  {
+    "name": "tf_pair_09",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "FULL",
+      "MOMENTGAS": "FULL",
+      "LOCRELVEL": "AREAMEAN",
+      "INTNU": "RANZMARSHALL",
+      "INTTRANSH": "BULK",
+      "DROPDRAG": "CONSTANT",
+      "BUBBLEDRAG": "DISTORDED",
+      "PROPERTIES": "SATURATED"
+    }
+  },
+  {
+    "name": "tf_pair_10",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "MIXTURE",
+      "MOMENTGAS": "SLIP",
+      "LOCRELVEL": "SIMPLE",
+      "INTNU": "RELAXATION",
+      "INTTRANSH": "BULK",
+      "DROPDRAG": "CONSTANT",
+      "BUBBLEDRAG": "VISCOUS",
+      "PROPERTIES": "SATURATED"
+    }
+  },
+  {
+    "name": "tf_pair_11",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP",
+      "LOCRELVEL": "AREAMEAN",
+      "INTNU": "CONSTANT",
+      "INTTRANSH": "BULK",
+      "DROPDRAG": "DISTORDED",
+      "BUBBLEDRAG": "CONSTANT",
+      "PROPERTIES": "PSYSTEM"
+    }
+  },
+  {
+    "name": "tf_pair_12",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "MIXTURE",
+      "MOMENTGAS": "FULL",
+      "LOCRELVEL": "SCALED",
+      "INTNU": "RELAXATION",
+      "INTTRANSH": "BULK",
+      "DROPDRAG": "DISTORDED",
+      "BUBBLEDRAG": "STOKES",
+      "PROPERTIES": "SATURATED"
+    }
+  },
+  {
+    "name": "tf_pair_13",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "FULL",
+      "MOMENTGAS": "MIXTURE",
+      "LOCRELVEL": "DRIFT",
+      "INTNU": "CONSTANT",
+      "INTTRANSH": "BULK",
+      "DROPDRAG": "STOKES",
+      "BUBBLEDRAG": "CONSTANT",
+      "PROPERTIES": "SATURATED"
+    }
+  },
+  {
+    "name": "tf_pair_14",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "FULL",
+      "MOMENTGAS": "FULL",
+      "LOCRELVEL": "AREAMEAN",
+      "INTNU": "CONSTANT",
+      "INTTRANSH": "BULK",
+      "DROPDRAG": "STOKES",
+      "BUBBLEDRAG": "STOKES",
+      "PROPERTIES": "SATURATED"
+    }
+  },
+  {
+    "name": "tf_pair_15",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "MIXTURE",
+      "LOCRELVEL": "SCALED",
+      "INTNU": "RELAXATION",
+      "INTTRANSH": "BULK",
+      "DROPDRAG": "VISCOUS",
+      "BUBBLEDRAG": "DISTORDED",
+      "PROPERTIES": "SATURATED"
+    }
+  },
+  {
+    "name": "tf_pair_16",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "MIXTURE",
+      "MOMENTGAS": "FULL",
+      "LOCRELVEL": "AREAMEAN",
+      "INTNU": "CONSTANT",
+      "INTTRANSH": "BULK",
+      "DROPDRAG": "VISCOUS",
+      "BUBBLEDRAG": "VISCOUS",
+      "PROPERTIES": "SATURATED"
+    }
+  },
+  {
+    "name": "tf_pair_17",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "FULL",
+      "LOCRELVEL": "SIMPLE",
+      "INTNU": "RANZMARSHALL",
+      "INTTRANSH": "BULK",
+      "DROPDRAG": "VISCOUS",
+      "BUBBLEDRAG": "CONSTANT",
+      "PROPERTIES": "SATURATED"
+    }
+  },
+  {
+    "name": "tf_pair_18",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "FULL",
+      "MOMENTGAS": "FULL",
+      "LOCRELVEL": "AREAMEAN",
+      "INTNU": "RELAXATION",
+      "INTTRANSH": "SATURATED",
+      "DROPDRAG": "VISCOUS",
+      "BUBBLEDRAG": "STOKES",
+      "PROPERTIES": "PSYSTEM"
+    }
+  },
+  {
+    "name": "tf_pair_19",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "FULL",
+      "MOMENTGAS": "FULL",
+      "LOCRELVEL": "DRIFT",
+      "INTNU": "RELAXATION",
+      "INTTRANSH": "BULK",
+      "DROPDRAG": "VISCOUS",
+      "BUBBLEDRAG": "STOKES",
+      "PROPERTIES": "SATURATED"
+    }
+  },
+  {
+    "name": "tf_pair_20",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "FULL",
+      "MOMENTGAS": "FULL",
+      "LOCRELVEL": "DRIFT",
+      "INTNU": "RELAXATION",
+      "INTTRANSH": "BULK",
+      "DROPDRAG": "CONSTANT",
+      "BUBBLEDRAG": "STOKES",
+      "PROPERTIES": "SATURATED"
+    }
+  },
+  {
+    "name": "tf_pair_21",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "FULL",
+      "MOMENTGAS": "FULL",
+      "LOCRELVEL": "DRIFT",
+      "INTNU": "RELAXATION",
+      "INTTRANSH": "BULK",
+      "DROPDRAG": "DISTORDED",
+      "BUBBLEDRAG": "STOKES",
+      "PROPERTIES": "SATURATED"
+    }
+  },
+  {
+    "name": "tf_pair_22",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "FULL",
+      "MOMENTGAS": "SLIP",
+      "LOCRELVEL": "SCALED",
+      "INTNU": "RELAXATION",
+      "INTTRANSH": "BULK",
+      "DROPDRAG": "STOKES",
+      "BUBBLEDRAG": "STOKES",
+      "PROPERTIES": "SATURATED"
+    }
+  },
+  {
+    "name": "tf_pair_23",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "FULL",
+      "MOMENTGAS": "FULL",
+      "LOCRELVEL": "SIMPLE",
+      "INTNU": "RELAXATION",
+      "INTTRANSH": "BULK",
+      "DROPDRAG": "STOKES",
+      "BUBBLEDRAG": "STOKES",
+      "PROPERTIES": "SATURATED"
+    }
+  },
+  {
+    "name": "tf_pair_24",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "FULL",
+      "MOMENTGAS": "MIXTURE",
+      "LOCRELVEL": "AREAMEAN",
+      "INTNU": "RELAXATION",
+      "INTTRANSH": "BULK",
+      "DROPDRAG": "VISCOUS",
+      "BUBBLEDRAG": "STOKES",
+      "PROPERTIES": "SATURATED"
+    }
+  },
+  {
+    "name": "tf_num_intlengthvcst_low",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "INTLENGTHVCST": 0.0005
+    }
+  },
+  {
+    "name": "tf_num_intlengthvcst_high",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "INTLENGTHVCST": 0.005
+    }
+  },
+  {
+    "name": "tf_num_intlengthlcst_low",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "INTLENGTHLCST": 0.0005
+    }
+  },
+  {
+    "name": "tf_num_intlengthlcst_high",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "INTLENGTHLCST": 0.005
+    }
+  },
+  {
+    "name": "tf_num_dropdragcoef_low",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "DROPDRAG": "CONSTANT",
+      "DROPDRAGCOEF": 0.2
+    }
+  },
+  {
+    "name": "tf_num_dropdragcoef_high",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "DROPDRAG": "CONSTANT",
+      "DROPDRAGCOEF": 0.8
+    }
+  },
+  {
+    "name": "tf_num_bubbledragcoef_low",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "BUBBLEDRAG": "CONSTANT",
+      "BUBBLEDRAGCOEF": 0.2
+    }
+  },
+  {
+    "name": "tf_num_bubbledragcoef_high",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "BUBBLEDRAG": "CONSTANT",
+      "BUBBLEDRAGCOEF": 0.8
+    }
+  },
+  {
+    "name": "tf_num_intnulcst_low",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "INTNU": "CONSTANT",
+      "INTNULCST": 1.0
+    }
+  },
+  {
+    "name": "tf_num_intnulcst_high",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "INTNU": "CONSTANT",
+      "INTNULCST": 6.0
+    }
+  },
+  {
+    "name": "tf_num_intnuvcst_low",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "INTNU": "CONSTANT",
+      "INTNUVCST": 1.0
+    }
+  },
+  {
+    "name": "tf_num_intnuvcst_high",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "INTNU": "CONSTANT",
+      "INTNUVCST": 6.0
+    }
+  },
+  {
+    "name": "tf_num_relvelcst_low",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "LOCRELVEL": "SCALED",
+      "RELVELCST": 0.5
+    }
+  },
+  {
+    "name": "tf_num_relvelcst_high",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "LOCRELVEL": "SCALED",
+      "RELVELCST": 2.0
+    }
+  },
+  {
+    "name": "tf_num_slip_low",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP",
+      "SLIP": 0.5
+    }
+  },
+  {
+    "name": "tf_num_slip_high",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP",
+      "SLIP": 2.0
+    }
+  },
+  {
+    "name": "tf_num_wboilingxsub_low",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "WBOILINGXSUB": -0.4
+    }
+  },
+  {
+    "name": "tf_num_wboilingxsub_high",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "WBOILINGXSUB": -0.1
+    }
+  },
+  {
+    "name": "tf_num_wboilingxsat_low",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "WBOILINGXSAT": -0.05
+    }
+  },
+  {
+    "name": "tf_num_wboilingxsat_high",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "WBOILINGXSAT": 0.1
+    }
+  },
+  {
+    "name": "tf_num_friction_low",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "FRICTION": [
+        0.1,
+        -0.2,
+        0.0
+      ]
+    }
+  },
+  {
+    "name": "tf_num_friction_high",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "FRICTION": [
+        0.3,
+        -0.2,
+        0.0
+      ]
+    }
+  },
+  {
+    "name": "tf_num_ranzmarshalllcst_low",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "INTNU": "RANZMARSHALL",
+      "RANZMARSHALLLCST": [
+        2.0,
+        0.4,
+        0.5,
+        0.33
+      ]
+    }
+  },
+  {
+    "name": "tf_num_ranzmarshalllcst_high",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "INTNU": "RANZMARSHALL",
+      "RANZMARSHALLLCST": [
+        2.0,
+        0.8,
+        0.5,
+        0.33
+      ]
+    }
+  },
+  {
+    "name": "tf_num_ranzmarshallvcst_low",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "INTNU": "RANZMARSHALL",
+      "RANZMARSHALLVCST": [
+        2.0,
+        0.4,
+        0.5,
+        0.33
+      ]
+    }
+  },
+  {
+    "name": "tf_num_ranzmarshallvcst_high",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "INTNU": "RANZMARSHALL",
+      "RANZMARSHALLVCST": [
+        2.0,
+        0.8,
+        0.5,
+        0.33
+      ]
+    }
+  },
+  {
+    "name": "tf_num_relaxwl_low",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "options": {
+      "RELAXWL": 0.5
+    }
+  },
+  {
+    "name": "tf_num_relaxwl_high",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "options": {
+      "RELAXWL": 0.9
+    }
+  },
+  {
+    "name": "tf_num_relaxwv_low",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "options": {
+      "RELAXWV": 0.4
+    }
+  },
+  {
+    "name": "tf_num_relaxwv_high",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "options": {
+      "RELAXWV": 1.0
+    }
+  },
+  {
+    "name": "tf_num_relaxul_low",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "options": {
+      "RELAXUL": 0.3
+    }
+  },
+  {
+    "name": "tf_num_relaxul_high",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "options": {
+      "RELAXUL": 0.8
+    }
+  },
+  {
+    "name": "tf_num_relaxuv_low",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "options": {
+      "RELAXUV": 0.3
+    }
+  },
+  {
+    "name": "tf_num_relaxuv_high",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "options": {
+      "RELAXUV": 0.8
+    }
+  },
+  {
+    "name": "tf_num_relaxhl_low",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "options": {
+      "RELAXHL": 0.5
+    }
+  },
+  {
+    "name": "tf_num_relaxhl_high",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "options": {
+      "RELAXHL": 0.9
+    }
+  },
+  {
+    "name": "tf_num_relaxhv_low",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "options": {
+      "RELAXHV": 0.4
+    }
+  },
+  {
+    "name": "tf_num_relaxhv_high",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "options": {
+      "RELAXHV": 1.0
+    }
+  },
+  {
+    "name": "tf_num_errorw_low",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "options": {
+      "ERRORW": 0.0001
+    }
+  },
+  {
+    "name": "tf_num_errorw_high",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "options": {
+      "ERRORW": 0.01
+    }
+  },
+  {
+    "name": "tf_num_erroru_low",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "options": {
+      "ERRORU": 1e-05
+    }
+  },
+  {
+    "name": "tf_num_erroru_high",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "options": {
+      "ERRORU": 0.001
+    }
+  },
+  {
+    "name": "tf_num_errorh_low",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "options": {
+      "ERRORH": 0.01
+    }
+  },
+  {
+    "name": "tf_num_errorh_high",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "options": {
+      "ERRORH": 1.0
+    }
+  },
+  {
+    "name": "tf_num_ssconvw_low",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "options": {
+      "SSCONVW": 0.0001
+    }
+  },
+  {
+    "name": "tf_num_ssconvw_high",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "options": {
+      "SSCONVW": 0.01
+    }
+  },
+  {
+    "name": "tf_num_ssconvu_low",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "options": {
+      "SSCONVU": 0.0001
+    }
+  },
+  {
+    "name": "tf_num_ssconvu_high",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "options": {
+      "SSCONVU": 0.01
+    }
+  },
+  {
+    "name": "tf_num_ssconvh_low",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "options": {
+      "SSCONVH": 0.1
+    }
+  },
+  {
+    "name": "tf_num_ssconvh_high",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "options": {
+      "SSCONVH": 10.0
+    }
+  },
+  {
+    "name": "tf_num_sststep_low",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "options": {
+      "SSTSTEP": 0.5
+    }
+  },
+  {
+    "name": "tf_num_sststep_high",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "options": {
+      "SSTSTEP": 2.0
+    }
+  },
+  {
+    "name": "tf_op_pressure_2mpa",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 2000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_op_pressure_4mpa",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 4000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_op_pressure_10mpa",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 10000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_op_mflow_40",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.04,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_op_mflow_150",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.15,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_op_hin_1000",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1000000.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_op_hin_1200",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1200000.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_op_grid_2mpa_50kw",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 2000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 50000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_op_grid_2mpa_150kw",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 2000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 150000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_op_grid_2mpa_250kw",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 2000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 250000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_op_grid_6mpa_50kw",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 50000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_op_grid_6mpa_150kw",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 150000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_op_grid_6mpa_250kw",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 250000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_op_grid_10mpa_50kw",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 10000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 50000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_op_grid_10mpa_150kw",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 10000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 150000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_op_grid_10mpa_250kw",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 10000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 250000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_op_flat_power",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          1.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_op_short_heated_length",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          1.0,
+          4.5
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_op_two_zone_power",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          2.0,
+          1.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.3,
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_wall_two_equal",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.5,
+          0.0,
+          0.5,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_wall_two_first",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_wall_two_second",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_wall_two_split",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.6,
+          0.1,
+          0.2,
+          0.1
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_wall_three_equal",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "geometry": {
+      "PERIM": [
+        0.0092,
+        0.0092,
+        0.0092
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.3333333333333333,
+          0.0,
+          0.3333333333333333,
+          0.0,
+          0.3333333333333333,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_regime_power_150kw_cbt_none",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "CBT": "NONE"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 150000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_regime_power_150kw_cbt_elevation",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "CBT": "ELEVATION",
+      "CBTELEVATION": 2.5
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 150000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_regime_power_250kw_cbt_none",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "CBT": "NONE"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 250000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_regime_power_250kw_cbt_elevation",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "CBT": "ELEVATION",
+      "CBTELEVATION": 2.5
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 250000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_regime_power_400kw_cbt_none",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "CBT": "NONE"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 400000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_regime_power_400kw_cbt_elevation",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "CBT": "ELEVATION",
+      "CBTELEVATION": 2.5
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 400000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_regime_cbt_biasi",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "CBT": "BIASI",
+      "PROPERTIES": "PSYSTEM"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 250000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_regime_cbt_bezrukov",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "CBT": "BEZRUKOV",
+      "PROPERTIES": "PSYSTEM"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 250000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_regime_bthtm_vapor",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "CBT": "ELEVATION",
+      "CBTELEVATION": 2.5,
+      "BTHTM": "VAPOR"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 250000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_regime_bthtm_dougall",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "CBT": "ELEVATION",
+      "CBTELEVATION": 2.5,
+      "BTHTM": "DOUGALL"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 250000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_regime_bthtm_bishop",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "CBT": "ELEVATION",
+      "CBTELEVATION": 2.5,
+      "BTHTM": "BISHOP"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 250000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_regime_bthtm_moeck",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "CBT": "ELEVATION",
+      "CBTELEVATION": 2.5,
+      "BTHTM": "MOECK"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 250000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_regime_bthtm_delorme",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "CBT": "ELEVATION",
+      "CBTELEVATION": 2.5,
+      "BTHTM": "DELORME"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 250000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_regime_bthtm_condieiv",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "CBT": "ELEVATION",
+      "CBTELEVATION": 2.5,
+      "BTHTM": "CONDIEIV"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 250000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_regime_xsub0p5_xsat0p0",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "WBOILINGXSUB": -0.5,
+      "WBOILINGXSAT": 0.0
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 250000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_regime_xsub0p1_xsat0p0",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "WBOILINGXSUB": -0.1,
+      "WBOILINGXSAT": 0.0
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 250000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_regime_xsub0p2_xsat0p2",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "WBOILINGXSUB": -0.2,
+      "WBOILINGXSAT": 0.2
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 250000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_regime_xsub0p05_xsat0p05",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "WBOILINGXSUB": -0.05,
+      "WBOILINGXSAT": 0.05
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 250000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_prop_superheated_vapor_saturated",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "PROPERTIES": "SATURATED"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1200000.0,
+        "MFLOW": 0.07,
+        "POWER": 400000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_prop_superheated_vapor_psystem",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "PROPERTIES": "PSYSTEM"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1200000.0,
+        "MFLOW": 0.07,
+        "POWER": 400000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_prop_subcooled_liquid_saturated",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "PROPERTIES": "SATURATED"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 900000.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_prop_subcooled_liquid_psystem",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "PROPERTIES": "PSYSTEM"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 900000.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_prop_long_length_saturated",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "INTLENGTHVCST": 0.02,
+      "INTLENGTHLCST": 0.02,
+      "PROPERTIES": "SATURATED"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1100000.0,
+        "MFLOW": 0.07,
+        "POWER": 250000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_prop_long_length_psystem",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "INTLENGTHVCST": 0.02,
+      "INTLENGTHLCST": 0.02,
+      "PROPERTIES": "PSYSTEM"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1100000.0,
+        "MFLOW": 0.07,
+        "POWER": 250000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_fail_few_steady_iterations",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "options": {
+      "SSMAXITER": 2
+    }
+  },
+  {
+    "name": "tf_fail_one_inner_iteration",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "options": {
+      "MAXITER": 1
+    }
+  },
+  {
+    "name": "tf_fail_tight_steady_tolerance",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "options": {
+      "SSCONVW": 1e-12,
+      "SSMAXITER": 5
+    }
+  },
+  {
+    "name": "tf_fail_weak_relaxation",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "options": {
+      "RELAXWL": 0.05,
+      "RELAXUL": 0.05,
+      "SSMAXITER": 10
+    }
+  },
+  {
+    "name": "tf_fail_simple_with_full_momentum",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "LOCRELVEL": "SIMPLE"
+    }
+  },
+  {
+    "name": "tf_tr_power_step",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "TIME": 5.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 120000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "TIME": 10.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 120000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_tr_power_ramp",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "TIME": 5.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 110000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "TIME": 10.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 130000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_tr_flow_ramp",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "TIME": 5.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.06,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "TIME": 10.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.05,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_tr_flow_increase",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "TIME": 5.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.09,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "TIME": 10.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.11,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_tr_inlet_enthalpy_step",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "TIME": 5.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1170000.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "TIME": 10.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1170000.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_tr_pressure_ramp",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "TIME": 5.0,
+        "PRESSURE": 5500000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "TIME": 10.0,
+        "PRESSURE": 5000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_tr_two_walls_power_step",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.6,
+          0.1,
+          0.2,
+          0.1
+        ]
+      },
+      {
+        "TIME": 5.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 120000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.6,
+          0.1,
+          0.2,
+          0.1
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_tr_power_step_psystem",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "PROPERTIES": "PSYSTEM"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "TIME": 5.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 130000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "TIME": 10.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 130000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_tr_time_step_small",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "options": {
+      "TSTEP": 0.05
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "TIME": 2.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 110000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tf_tr_time_step_large",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "options": {
+      "TSTEP": 0.5
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "TIME": 5.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 110000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  }
+]

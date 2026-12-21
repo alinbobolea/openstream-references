@@ -37,8 +37,15 @@ function runTarget(target)
 %     with the DOUGALL post-transition model while the second wall is never
 %     past the boiling transition, with a VAPOR case and a one-wall DOUGALL
 %     case as controls), run with ContinueOnError because a failure is an
-%     expected answer there.
-%     The five last targets record a failing case in failures.json and go on
+%     expected answer there;
+%   - "two-fluid-options": the cases of cases/two-fluid-options.json for the
+%     two-fluid solver (every member of every model switch it reads, a
+%     pairwise cover of those switches, numeric sweeps of the model and the
+%     options, operating conditions, several walls, flow regimes and the
+%     critical boiling transition, the SATURATED and PSYSTEM property models,
+%     runs that do not converge, and transient runs), run with
+%     ContinueOnError because a failure is an expected answer there.
+%     The six last targets record a failing case in failures.json and go on
 %     (see runCases).
 %
 %   The accepted names are listed by knownTargets, and every one of them has
@@ -93,6 +100,9 @@ switch target
     case "edge-cases"
         runCases("cases/edge-cases.json", "upstream/openstream", ...
             "results/edge-cases", ContinueOnError = true);
+    case "two-fluid-options"
+        runCases("cases/two-fluid-options.json", "upstream/openstream", ...
+            "results/two-fluid-options", ContinueOnError = true);
 end
 
 end
