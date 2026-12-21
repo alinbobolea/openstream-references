@@ -98,6 +98,8 @@ classdef TwoFluidCaseListTest < matlab.unittest.TestCase
             root = fullfile(fileparts(mfilename('fullpath')), '..', ...
                 'upstream', 'openstream');
             testCase.assumeTrue(isfolder(root), 'upstream code is not checked out');
+            import matlab.unittest.fixtures.PathFixture
+            testCase.applyFixture(PathFixture(root));
             validateCaseList(testCase.list, root);
         end
 
