@@ -82,7 +82,7 @@ fid = fopen(fullfile(outputDir, "values.txt"), 'w');
 fprintf(fid, '%s', join(lines, newline) + newline);
 fclose(fid);
 
-py.sys.path.insert(int32(0), char(fullfile(pwd, 'support')));
+py.sys.path().insert(int32(0),char(fullfile(pwd, 'support')));
 module = py.importlib.import_module('processDiagnostics');
 module.run(char(fullfile(outputDir, "process-diagnostics.txt")), char(home), ...
     char(fullfile(outputDir, "tables")));
