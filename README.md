@@ -78,6 +78,7 @@ workflow** also runs one target and opens a pull request with the results:
 | `mixture-options-2` | `cases/mixture-options-2.json`: a second round of input-file cases for the Mixture solver: EPRI two-phase friction below 4.137 MPa, the Saha-Zuber vapor quality at low powers, and two walls past the boiling transition with each post-transition heat transfer model. A failing case is recorded and the run goes on | `results/mixture-options-2/` |
 | `edge-cases` | `cases/edge-cases.json`: six input-file cases for the Mixture solver at the edge of what it is expected to run: an inlet enthalpy just below the saturated vapor enthalpy and one above it (steady), an inlet enthalpy ramp that crosses it (transient), and two walls with the DOUGALL post-transition model while only the first wall is past the boiling transition, with the same case under VAPOR and a one-wall DOUGALL case as controls. A failing case is recorded and the run goes on | `results/edge-cases/` |
 | `two-fluid-options` | `cases/two-fluid-options.json`: input-file cases for the two-fluid solver on a TUTORIAL1 variant: every member of every model switch it reads (each on its own), a pairwise cover of those switches, numeric sweeps of the model and the options (low and high), operating conditions (pressure, mass flow rate, power, inlet enthalpy), two and three walls, flow regimes and the critical boiling transition, pairs with the SATURATED and the PSYSTEM property model, runs that do not converge, and transient runs; the methods of one phase that take the other phase are called with the other phase of the same stored state | `results/two-fluid-options/` |
+| `two-fluid-walls` | `cases/two-fluid-walls.json`: input-file cases for the two-fluid solver with one to ten walls on a TUTORIAL1 variant: the momentum models that do not form the wall force (mixture and slip, in every combination) over equal and unequal walls, heat on one wall or split, unequal perimeters, the interfacial and boiling-transition models, operating conditions and transients, each with the one-wall run of the same total perimeter, and full-momentum runs as the control | `results/two-fluid-walls/` |
 
 The workflow also writes `results/<target>/pip-freeze.txt` (the Python
 packages installed) and `results/<target>/runner-diagnostics.txt` (see
@@ -284,7 +285,7 @@ which of its lines the profiler reported (statements, and signature, `import`, `
 ## Cases that fail
 
 `runCases` and `runDatasetCases` stop at the first case that errors, unless they are
-called with `ContinueOnError = true`, as the targets `mixture-options`, `mixture-options-2`, `edge-cases`, `two-fluid-options`,
+called with `ContinueOnError = true`, as the targets `mixture-options`, `mixture-options-2`, `edge-cases`, `two-fluid-options`, `two-fluid-walls`,
 `bennett1967` and `groeneveld2019` do. A case whose solve or export errors is then recorded and the
 run goes on: `failures.json` in the results folder lists, for each failed case, its
 `name`, the `identifier` and `message` of the error and `where` it was raised (an empty

@@ -121,6 +121,10 @@ classdef RunTargetTest < matlab.unittest.TestCase
                     calls = {'runCases', ["cases/two-fluid-options.json" ...
                         "upstream/openstream" "results/two-fluid-options" ...
                         "ContinueOnError" string(true)]};
+                case "two-fluid-walls"
+                    calls = {'runCases', ["cases/two-fluid-walls.json" ...
+                        "upstream/openstream" "results/two-fluid-walls" ...
+                        "ContinueOnError" string(true)]};
                 case "extension"
                     % Both fixtures in one session, the semantics one first.
                     calls = { ...
@@ -362,7 +366,7 @@ classdef RunTargetTest < matlab.unittest.TestCase
             for name = ["tutorial1" "nuthos15-bartolomey" "input-fixture" ...
                     "semantics-fixture" "extension" "input-fixture-windows" ...
                     "mixture-options" "bennett1967" "groeneveld2019" ...
-                    "mixture-options-2" "edge-cases" "two-fluid-options"]
+                    "mixture-options-2" "edge-cases" "two-fluid-options" "two-fluid-walls"]
                 testCase.verifyTrue(ismember(name, names), char(name));
             end
         end
@@ -371,7 +375,7 @@ classdef RunTargetTest < matlab.unittest.TestCase
             names = knownTargets();
             testCase.verifyTrue(ismember("extension", names));
             testCase.verifyTrue(ismember("input-fixture-windows", names));
-            testCase.verifyEqual(numel(names), 12);
+            testCase.verifyEqual(numel(names), 13);
         end
 
         function testExtensionTargetCallsBothExportersInOrder(testCase)

@@ -1,0 +1,5604 @@
+[
+  {
+    "name": "tfw_mm_w1",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "MIXTURE",
+      "MOMENTGAS": "MIXTURE"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_mm_w2eq",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "MIXTURE",
+      "MOMENTGAS": "MIXTURE"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.5,
+          0.0,
+          0.5,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_mm_w3eq",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "MIXTURE",
+      "MOMENTGAS": "MIXTURE"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0092,
+        0.0092,
+        0.0092
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.3333333333333333,
+          0.0,
+          0.3333333333333333,
+          0.0,
+          0.3333333333333333,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_mm_w4eq",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "MIXTURE",
+      "MOMENTGAS": "MIXTURE"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0069,
+        0.0069,
+        0.0069,
+        0.0069
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.25,
+          0.0,
+          0.25,
+          0.0,
+          0.25,
+          0.0,
+          0.25,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_w1",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_w2eq",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.5,
+          0.0,
+          0.5,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_w3eq",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0092,
+        0.0092,
+        0.0092
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.3333333333333333,
+          0.0,
+          0.3333333333333333,
+          0.0,
+          0.3333333333333333,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_w4eq",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0069,
+        0.0069,
+        0.0069,
+        0.0069
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.25,
+          0.0,
+          0.25,
+          0.0,
+          0.25,
+          0.0,
+          0.25,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ms_w1",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "MIXTURE",
+      "MOMENTGAS": "SLIP"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ms_w2eq",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "MIXTURE",
+      "MOMENTGAS": "SLIP"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.5,
+          0.0,
+          0.5,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ms_w3eq",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "MIXTURE",
+      "MOMENTGAS": "SLIP"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0092,
+        0.0092,
+        0.0092
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.3333333333333333,
+          0.0,
+          0.3333333333333333,
+          0.0,
+          0.3333333333333333,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ms_w4eq",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "MIXTURE",
+      "MOMENTGAS": "SLIP"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0069,
+        0.0069,
+        0.0069,
+        0.0069
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.25,
+          0.0,
+          0.25,
+          0.0,
+          0.25,
+          0.0,
+          0.25,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_sm_w1",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "MIXTURE"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_sm_w2eq",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "MIXTURE"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.5,
+          0.0,
+          0.5,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_sm_w3eq",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "MIXTURE"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0092,
+        0.0092,
+        0.0092
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.3333333333333333,
+          0.0,
+          0.3333333333333333,
+          0.0,
+          0.3333333333333333,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_sm_w4eq",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "MIXTURE"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0069,
+        0.0069,
+        0.0069,
+        0.0069
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.25,
+          0.0,
+          0.25,
+          0.0,
+          0.25,
+          0.0,
+          0.25,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_mm_w2first",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "MIXTURE",
+      "MOMENTGAS": "MIXTURE"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_mm_w2split",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "MIXTURE",
+      "MOMENTGAS": "MIXTURE"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.6,
+          0.1,
+          0.2,
+          0.1
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_mm_w2perim",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "MIXTURE",
+      "MOMENTGAS": "MIXTURE"
+    },
+    "geometry": {
+      "PERIM": [
+        0.02,
+        0.0076
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.5,
+          0.0,
+          0.5,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_w2first",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_w2split",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.6,
+          0.1,
+          0.2,
+          0.1
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_w2perim",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP"
+    },
+    "geometry": {
+      "PERIM": [
+        0.02,
+        0.0076
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.5,
+          0.0,
+          0.5,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ms_w2first",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "MIXTURE",
+      "MOMENTGAS": "SLIP"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ms_w2split",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "MIXTURE",
+      "MOMENTGAS": "SLIP"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.6,
+          0.1,
+          0.2,
+          0.1
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ms_w2perim",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "MIXTURE",
+      "MOMENTGAS": "SLIP"
+    },
+    "geometry": {
+      "PERIM": [
+        0.02,
+        0.0076
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.5,
+          0.0,
+          0.5,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_sm_w2first",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "MIXTURE"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_sm_w2split",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "MIXTURE"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.6,
+          0.1,
+          0.2,
+          0.1
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_sm_w2perim",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "MIXTURE"
+    },
+    "geometry": {
+      "PERIM": [
+        0.02,
+        0.0076
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.5,
+          0.0,
+          0.5,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_mm_w2second",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "MIXTURE",
+      "MOMENTGAS": "MIXTURE"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_mm_w2perimsplit",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "MIXTURE",
+      "MOMENTGAS": "MIXTURE"
+    },
+    "geometry": {
+      "PERIM": [
+        0.02,
+        0.0076
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.6,
+          0.1,
+          0.2,
+          0.1
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_mm_w3uneq",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "MIXTURE",
+      "MOMENTGAS": "MIXTURE"
+    },
+    "geometry": {
+      "PERIM": [
+        0.015,
+        0.008,
+        0.0046
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.5,
+          0.0,
+          0.3,
+          0.0,
+          0.2,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_w2second",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_w2perimsplit",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP"
+    },
+    "geometry": {
+      "PERIM": [
+        0.02,
+        0.0076
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.6,
+          0.1,
+          0.2,
+          0.1
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_w3uneq",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP"
+    },
+    "geometry": {
+      "PERIM": [
+        0.015,
+        0.008,
+        0.0046
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.5,
+          0.0,
+          0.3,
+          0.0,
+          0.2,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_intnu_constant_w1",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP",
+      "INTNU": "CONSTANT"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_intnu_constant_w3eq",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP",
+      "INTNU": "CONSTANT"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0092,
+        0.0092,
+        0.0092
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.3333333333333333,
+          0.0,
+          0.3333333333333333,
+          0.0,
+          0.3333333333333333,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_intnu_constant_w2perim",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP",
+      "INTNU": "CONSTANT"
+    },
+    "geometry": {
+      "PERIM": [
+        0.02,
+        0.0076
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.5,
+          0.0,
+          0.5,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_intnu_ranz_w1",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP",
+      "INTNU": "RANZMARSHALL"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_intnu_ranz_w3eq",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP",
+      "INTNU": "RANZMARSHALL"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0092,
+        0.0092,
+        0.0092
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.3333333333333333,
+          0.0,
+          0.3333333333333333,
+          0.0,
+          0.3333333333333333,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_intnu_ranz_w2perim",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP",
+      "INTNU": "RANZMARSHALL"
+    },
+    "geometry": {
+      "PERIM": [
+        0.02,
+        0.0076
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.5,
+          0.0,
+          0.5,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_inttransh_saturated_w1",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP",
+      "INTTRANSH": "SATURATED"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_inttransh_saturated_w3eq",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP",
+      "INTTRANSH": "SATURATED"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0092,
+        0.0092,
+        0.0092
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.3333333333333333,
+          0.0,
+          0.3333333333333333,
+          0.0,
+          0.3333333333333333,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_inttransh_saturated_w2perim",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP",
+      "INTTRANSH": "SATURATED"
+    },
+    "geometry": {
+      "PERIM": [
+        0.02,
+        0.0076
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.5,
+          0.0,
+          0.5,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_ranz_scaled_w1",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP",
+      "INTNU": "RANZMARSHALL",
+      "LOCRELVEL": "SCALED"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_ranz_scaled_w2perim",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP",
+      "INTNU": "RANZMARSHALL",
+      "LOCRELVEL": "SCALED"
+    },
+    "geometry": {
+      "PERIM": [
+        0.02,
+        0.0076
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.5,
+          0.0,
+          0.5,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_ranz_drift_w1",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP",
+      "INTNU": "RANZMARSHALL",
+      "LOCRELVEL": "DRIFT"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_ranz_drift_w2perim",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP",
+      "INTNU": "RANZMARSHALL",
+      "LOCRELVEL": "DRIFT"
+    },
+    "geometry": {
+      "PERIM": [
+        0.02,
+        0.0076
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.5,
+          0.0,
+          0.5,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_mm_simple_w1",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "MIXTURE",
+      "MOMENTGAS": "MIXTURE",
+      "LOCRELVEL": "SIMPLE"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_mm_simple_w2perim",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "MIXTURE",
+      "MOMENTGAS": "MIXTURE",
+      "LOCRELVEL": "SIMPLE"
+    },
+    "geometry": {
+      "PERIM": [
+        0.02,
+        0.0076
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.5,
+          0.0,
+          0.5,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_biasi_tpfm_w1",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP",
+      "CBT": "BIASI",
+      "BTMTM": "TPFM"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 250000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_biasi_tpfm_w2eq",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP",
+      "CBT": "BIASI",
+      "BTMTM": "TPFM"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 250000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.5,
+          0.0,
+          0.5,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_biasi_tpfm_w2first",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP",
+      "CBT": "BIASI",
+      "BTMTM": "TPFM"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 250000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_biasi_vapor_w1",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP",
+      "CBT": "BIASI",
+      "BTMTM": "VAPOR"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 250000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_biasi_vapor_w2eq",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP",
+      "CBT": "BIASI",
+      "BTMTM": "VAPOR"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 250000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.5,
+          0.0,
+          0.5,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_biasi_vapor_w2first",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP",
+      "CBT": "BIASI",
+      "BTMTM": "VAPOR"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 250000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_bezrukov_tpfm_w1",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP",
+      "CBT": "BEZRUKOV",
+      "BTMTM": "TPFM"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 250000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_bezrukov_tpfm_w2eq",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP",
+      "CBT": "BEZRUKOV",
+      "BTMTM": "TPFM"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 250000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.5,
+          0.0,
+          0.5,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_bezrukov_tpfm_w2first",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP",
+      "CBT": "BEZRUKOV",
+      "BTMTM": "TPFM"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 250000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_bezrukov_vapor_w1",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP",
+      "CBT": "BEZRUKOV",
+      "BTMTM": "VAPOR"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 250000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_bezrukov_vapor_w2eq",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP",
+      "CBT": "BEZRUKOV",
+      "BTMTM": "VAPOR"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 250000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.5,
+          0.0,
+          0.5,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_bezrukov_vapor_w2first",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP",
+      "CBT": "BEZRUKOV",
+      "BTMTM": "VAPOR"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 250000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_mm_biasi_tpfm_w1",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "MIXTURE",
+      "MOMENTGAS": "MIXTURE",
+      "CBT": "BIASI",
+      "BTMTM": "TPFM"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 250000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_mm_biasi_tpfm_w2eq",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "MIXTURE",
+      "MOMENTGAS": "MIXTURE",
+      "CBT": "BIASI",
+      "BTMTM": "TPFM"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 250000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.5,
+          0.0,
+          0.5,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_mm_biasi_tpfm_w2first",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "MIXTURE",
+      "MOMENTGAS": "MIXTURE",
+      "CBT": "BIASI",
+      "BTMTM": "TPFM"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 250000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_mfbt_w1",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP",
+      "MFBT": "CONSTANT",
+      "CBT": "BIASI"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 250000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_mfbt_w2eq",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP",
+      "MFBT": "CONSTANT",
+      "CBT": "BIASI"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 250000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.5,
+          0.0,
+          0.5,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_pressure_2mpa_w1",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 2000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_pressure_2mpa_w2split",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 2000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.6,
+          0.1,
+          0.2,
+          0.1
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_pressure_10mpa_w1",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 10000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_pressure_10mpa_w2split",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 10000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.6,
+          0.1,
+          0.2,
+          0.1
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_mflow_040_w1",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.04,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_mflow_040_w2split",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.04,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.6,
+          0.1,
+          0.2,
+          0.1
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_power_150kw_w1",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 150000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_power_150kw_w2split",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 150000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.6,
+          0.1,
+          0.2,
+          0.1
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_power_250kw_w1",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 250000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_power_250kw_w2split",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 250000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.6,
+          0.1,
+          0.2,
+          0.1
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_hin_0p9_w1",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 900000.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_hin_0p9_w2split",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 900000.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.6,
+          0.1,
+          0.2,
+          0.1
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_onset_0p5_0p0_w1",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP",
+      "WBOILINGXSUB": -0.5,
+      "WBOILINGXSAT": 0.0
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 150000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_onset_0p5_0p0_w2split",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP",
+      "WBOILINGXSUB": -0.5,
+      "WBOILINGXSAT": 0.0
+    },
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 150000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.6,
+          0.1,
+          0.2,
+          0.1
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_onset_0p05_0p05_w1",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP",
+      "WBOILINGXSUB": -0.05,
+      "WBOILINGXSAT": 0.05
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 150000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_onset_0p05_0p05_w2split",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP",
+      "WBOILINGXSUB": -0.05,
+      "WBOILINGXSAT": 0.05
+    },
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 150000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.6,
+          0.1,
+          0.2,
+          0.1
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_mm_psystem_w1",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "MIXTURE",
+      "MOMENTGAS": "MIXTURE",
+      "PROPERTIES": "PSYSTEM"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 150000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_mm_psystem_w2split",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "MIXTURE",
+      "MOMENTGAS": "MIXTURE",
+      "PROPERTIES": "PSYSTEM"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 150000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.6,
+          0.1,
+          0.2,
+          0.1
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_psystem_w1",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP",
+      "PROPERTIES": "PSYSTEM"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 150000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_psystem_w2split",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP",
+      "PROPERTIES": "PSYSTEM"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 150000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.6,
+          0.1,
+          0.2,
+          0.1
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_relax_low_w1",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP"
+    },
+    "options": {
+      "RELAXWL": 0.5,
+      "RELAXWV": 0.3,
+      "RELAXUL": 0.2,
+      "RELAXUV": 0.2
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_relax_low_w2split",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP"
+    },
+    "options": {
+      "RELAXWL": 0.5,
+      "RELAXWV": 0.3,
+      "RELAXUL": 0.2,
+      "RELAXUV": 0.2
+    },
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.6,
+          0.1,
+          0.2,
+          0.1
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_tr_power_step_mm_w1",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "MIXTURE",
+      "MOMENTGAS": "MIXTURE"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "TIME": 5.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 120000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "TIME": 10.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 120000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_tr_power_step_mm_w2split",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "MIXTURE",
+      "MOMENTGAS": "MIXTURE"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.6,
+          0.1,
+          0.2,
+          0.1
+        ]
+      },
+      {
+        "TIME": 5.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 120000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.6,
+          0.1,
+          0.2,
+          0.1
+        ]
+      },
+      {
+        "TIME": 10.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 120000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.6,
+          0.1,
+          0.2,
+          0.1
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_tr_power_step_ss_w1",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "TIME": 5.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 120000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "TIME": 10.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 120000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_tr_power_step_ss_w2split",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.6,
+          0.1,
+          0.2,
+          0.1
+        ]
+      },
+      {
+        "TIME": 5.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 120000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.6,
+          0.1,
+          0.2,
+          0.1
+        ]
+      },
+      {
+        "TIME": 10.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 120000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.6,
+          0.1,
+          0.2,
+          0.1
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_tr_flow_ramp_mm_w1",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "MIXTURE",
+      "MOMENTGAS": "MIXTURE"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "TIME": 5.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.06,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "TIME": 10.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.05,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_tr_flow_ramp_mm_w2split",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "MIXTURE",
+      "MOMENTGAS": "MIXTURE"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.6,
+          0.1,
+          0.2,
+          0.1
+        ]
+      },
+      {
+        "TIME": 5.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.06,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.6,
+          0.1,
+          0.2,
+          0.1
+        ]
+      },
+      {
+        "TIME": 10.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.05,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.6,
+          0.1,
+          0.2,
+          0.1
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_tr_flow_ramp_ss_w1",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "TIME": 5.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.06,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "TIME": 10.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.05,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_tr_flow_ramp_ss_w2split",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.6,
+          0.1,
+          0.2,
+          0.1
+        ]
+      },
+      {
+        "TIME": 5.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.06,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.6,
+          0.1,
+          0.2,
+          0.1
+        ]
+      },
+      {
+        "TIME": 10.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.05,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.6,
+          0.1,
+          0.2,
+          0.1
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_tr_power_step_ss_w3uneq",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP"
+    },
+    "geometry": {
+      "PERIM": [
+        0.015,
+        0.008,
+        0.0046
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.5,
+          0.0,
+          0.3,
+          0.0,
+          0.2,
+          0.0
+        ]
+      },
+      {
+        "TIME": 5.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 120000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.5,
+          0.0,
+          0.3,
+          0.0,
+          0.2,
+          0.0
+        ]
+      },
+      {
+        "TIME": 10.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 120000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.5,
+          0.0,
+          0.3,
+          0.0,
+          0.2,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_tr_power_step_ss_w4eq",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0069,
+        0.0069,
+        0.0069,
+        0.0069
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.25,
+          0.0,
+          0.25,
+          0.0,
+          0.25,
+          0.0,
+          0.25,
+          0.0
+        ]
+      },
+      {
+        "TIME": 5.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 120000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.25,
+          0.0,
+          0.25,
+          0.0,
+          0.25,
+          0.0,
+          0.25,
+          0.0
+        ]
+      },
+      {
+        "TIME": 10.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 120000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.25,
+          0.0,
+          0.25,
+          0.0,
+          0.25,
+          0.0,
+          0.25,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_full_ff_w1",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "FULL",
+      "MOMENTGAS": "FULL"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_full_ff_w2eq",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "FULL",
+      "MOMENTGAS": "FULL"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.5,
+          0.0,
+          0.5,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_full_fs_w1",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "FULL",
+      "MOMENTGAS": "SLIP"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_full_fs_w2eq",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "FULL",
+      "MOMENTGAS": "SLIP"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.5,
+          0.0,
+          0.5,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_full_sf_w1",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "FULL"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_full_sf_w2eq",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "FULL"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.5,
+          0.0,
+          0.5,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_full_fm_w1",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "FULL",
+      "MOMENTGAS": "MIXTURE"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_full_fm_w2eq",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "FULL",
+      "MOMENTGAS": "MIXTURE"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.5,
+          0.0,
+          0.5,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_full_mf_w1",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "MIXTURE",
+      "MOMENTGAS": "FULL"
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_full_mf_w2eq",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "MIXTURE",
+      "MOMENTGAS": "FULL"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.5,
+          0.0,
+          0.5,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_full_ff_w3eq",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "FULL",
+      "MOMENTGAS": "FULL"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0092,
+        0.0092,
+        0.0092
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.3333333333333333,
+          0.0,
+          0.3333333333333333,
+          0.0,
+          0.3333333333333333,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_mm_w5eq",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "MIXTURE",
+      "MOMENTGAS": "MIXTURE"
+    },
+    "geometry": {
+      "PERIM": [
+        0.00552,
+        0.00552,
+        0.00552,
+        0.00552,
+        0.00552
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.2,
+          0.0,
+          0.2,
+          0.0,
+          0.2,
+          0.0,
+          0.2,
+          0.0,
+          0.2,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_mm_w8eq",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "MIXTURE",
+      "MOMENTGAS": "MIXTURE"
+    },
+    "geometry": {
+      "PERIM": [
+        0.00345,
+        0.00345,
+        0.00345,
+        0.00345,
+        0.00345,
+        0.00345,
+        0.00345,
+        0.00345
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.125,
+          0.0,
+          0.125,
+          0.0,
+          0.125,
+          0.0,
+          0.125,
+          0.0,
+          0.125,
+          0.0,
+          0.125,
+          0.0,
+          0.125,
+          0.0,
+          0.125,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_mm_w10eq",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "MIXTURE",
+      "MOMENTGAS": "MIXTURE"
+    },
+    "geometry": {
+      "PERIM": [
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_mm_w10grad",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "MIXTURE",
+      "MOMENTGAS": "MIXTURE"
+    },
+    "geometry": {
+      "PERIM": [
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.01818181818181818,
+          0.0,
+          0.03636363636363636,
+          0.0,
+          0.05454545454545454,
+          0.0,
+          0.07272727272727272,
+          0.0,
+          0.09090909090909091,
+          0.0,
+          0.10909090909090909,
+          0.0,
+          0.12727272727272726,
+          0.0,
+          0.14545454545454545,
+          0.0,
+          0.16363636363636364,
+          0.0,
+          0.18181818181818182,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_mm_w10perim",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "MIXTURE",
+      "MOMENTGAS": "MIXTURE"
+    },
+    "geometry": {
+      "PERIM": [
+        0.006,
+        0.005,
+        0.004,
+        0.003,
+        0.0025,
+        0.002,
+        0.0016,
+        0.0014,
+        0.0012,
+        0.0009
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.5,
+          0.0,
+          0.3,
+          0.0,
+          0.2,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_w5eq",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP"
+    },
+    "geometry": {
+      "PERIM": [
+        0.00552,
+        0.00552,
+        0.00552,
+        0.00552,
+        0.00552
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.2,
+          0.0,
+          0.2,
+          0.0,
+          0.2,
+          0.0,
+          0.2,
+          0.0,
+          0.2,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_w8eq",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP"
+    },
+    "geometry": {
+      "PERIM": [
+        0.00345,
+        0.00345,
+        0.00345,
+        0.00345,
+        0.00345,
+        0.00345,
+        0.00345,
+        0.00345
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.125,
+          0.0,
+          0.125,
+          0.0,
+          0.125,
+          0.0,
+          0.125,
+          0.0,
+          0.125,
+          0.0,
+          0.125,
+          0.0,
+          0.125,
+          0.0,
+          0.125,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_w10eq",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP"
+    },
+    "geometry": {
+      "PERIM": [
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_w10grad",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP"
+    },
+    "geometry": {
+      "PERIM": [
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.01818181818181818,
+          0.0,
+          0.03636363636363636,
+          0.0,
+          0.05454545454545454,
+          0.0,
+          0.07272727272727272,
+          0.0,
+          0.09090909090909091,
+          0.0,
+          0.10909090909090909,
+          0.0,
+          0.12727272727272726,
+          0.0,
+          0.14545454545454545,
+          0.0,
+          0.16363636363636364,
+          0.0,
+          0.18181818181818182,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_w10perim",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP"
+    },
+    "geometry": {
+      "PERIM": [
+        0.006,
+        0.005,
+        0.004,
+        0.003,
+        0.0025,
+        0.002,
+        0.0016,
+        0.0014,
+        0.0012,
+        0.0009
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.5,
+          0.0,
+          0.3,
+          0.0,
+          0.2,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_biasi_tpfm_w10eq",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP",
+      "CBT": "BIASI",
+      "BTMTM": "TPFM"
+    },
+    "geometry": {
+      "PERIM": [
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 250000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_ss_biasi_tpfm_w10perim",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP",
+      "CBT": "BIASI",
+      "BTMTM": "TPFM"
+    },
+    "geometry": {
+      "PERIM": [
+        0.006,
+        0.005,
+        0.004,
+        0.003,
+        0.0025,
+        0.002,
+        0.0016,
+        0.0014,
+        0.0012,
+        0.0009
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 250000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.5,
+          0.0,
+          0.3,
+          0.0,
+          0.2,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_tr_power_step_ss_w10eq",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP"
+    },
+    "geometry": {
+      "PERIM": [
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0
+        ]
+      },
+      {
+        "TIME": 5.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 120000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0
+        ]
+      },
+      {
+        "TIME": 10.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 120000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_tr_power_step_ss_w10grad",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "SLIP",
+      "MOMENTGAS": "SLIP"
+    },
+    "geometry": {
+      "PERIM": [
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.01818181818181818,
+          0.0,
+          0.03636363636363636,
+          0.0,
+          0.05454545454545454,
+          0.0,
+          0.07272727272727272,
+          0.0,
+          0.09090909090909091,
+          0.0,
+          0.10909090909090909,
+          0.0,
+          0.12727272727272726,
+          0.0,
+          0.14545454545454545,
+          0.0,
+          0.16363636363636364,
+          0.0,
+          0.18181818181818182,
+          0.0
+        ]
+      },
+      {
+        "TIME": 5.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 120000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.01818181818181818,
+          0.0,
+          0.03636363636363636,
+          0.0,
+          0.05454545454545454,
+          0.0,
+          0.07272727272727272,
+          0.0,
+          0.09090909090909091,
+          0.0,
+          0.10909090909090909,
+          0.0,
+          0.12727272727272726,
+          0.0,
+          0.14545454545454545,
+          0.0,
+          0.16363636363636364,
+          0.0,
+          0.18181818181818182,
+          0.0
+        ]
+      },
+      {
+        "TIME": 10.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 120000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.01818181818181818,
+          0.0,
+          0.03636363636363636,
+          0.0,
+          0.05454545454545454,
+          0.0,
+          0.07272727272727272,
+          0.0,
+          0.09090909090909091,
+          0.0,
+          0.10909090909090909,
+          0.0,
+          0.12727272727272726,
+          0.0,
+          0.14545454545454545,
+          0.0,
+          0.16363636363636364,
+          0.0,
+          0.18181818181818182,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tfw_full_ff_w10eq",
+    "solver": "Solvers.TwoFluid.TwoFluidSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTLIQUID": "FULL",
+      "MOMENTGAS": "FULL"
+    },
+    "geometry": {
+      "PERIM": [
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276,
+        0.00276
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0,
+          0.1,
+          0.0
+        ]
+      }
+    ]
+  }
+]

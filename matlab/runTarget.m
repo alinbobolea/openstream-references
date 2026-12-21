@@ -44,8 +44,16 @@ function runTarget(target)
 %     options, operating conditions, several walls, flow regimes and the
 %     critical boiling transition, the SATURATED and PSYSTEM property models,
 %     runs that do not converge, and transient runs), run with
-%     ContinueOnError because a failure is an expected answer there.
-%     The six last targets record a failing case in failures.json and go on
+%     ContinueOnError because a failure is an expected answer there;
+%   - "two-fluid-walls": the cases of cases/two-fluid-walls.json for the
+%     two-fluid solver with one to ten walls: the momentum models that do
+%     not form the wall force (MIXTURE and SLIP, in every combination) over
+%     equal and unequal walls, heat on one wall or split, unequal perimeters,
+%     the interfacial and boiling-transition models, operating conditions
+%     and transients, each with the one-wall run of the same total perimeter,
+%     and full-momentum runs as the control; run with ContinueOnError because
+%     a failure is an expected answer there.
+%     The seven last targets record a failing case in failures.json and go on
 %     (see runCases).
 %
 %   The accepted names are listed by knownTargets, and every one of them has
@@ -103,6 +111,9 @@ switch target
     case "two-fluid-options"
         runCases("cases/two-fluid-options.json", "upstream/openstream", ...
             "results/two-fluid-options", ContinueOnError = true);
+    case "two-fluid-walls"
+        runCases("cases/two-fluid-walls.json", "upstream/openstream", ...
+            "results/two-fluid-walls", ContinueOnError = true);
 end
 
 end

@@ -20,6 +20,7 @@ on:
           - mixture-options-2
           - edge-cases
           - two-fluid-options
+          - two-fluid-walls
         default: tutorial1
 
 jobs:
