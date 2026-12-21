@@ -125,6 +125,10 @@ classdef RunTargetTest < matlab.unittest.TestCase
                     calls = {'runCases', ["cases/two-fluid-walls.json" ...
                         "upstream/openstream" "results/two-fluid-walls" ...
                         "ContinueOnError" string(true)]};
+                case "fluid-diagnostic"
+                    calls = {'runFluidDiagnostic', ["cases/fluid-diagnostic.json" ...
+                        "cases/semantics-fixture.json" "upstream/openstream" ...
+                        "results/fluid-diagnostic"]};
                 case "extension"
                     % Both fixtures in one session, the semantics one first.
                     calls = { ...
@@ -309,7 +313,8 @@ classdef RunTargetTest < matlab.unittest.TestCase
             fixture = testCase.applyFixture(TemporaryFolderFixture);
             testCase.stubFolder = fixture.Folder;
             for name = ["runCases" "exportReferences" "writeFormatFixture" ...
-                    "runDatasetCases" "exportInputFixture" "exportSemanticsFixture"]
+                    "runDatasetCases" "exportInputFixture" "exportSemanticsFixture" ...
+                    "runFluidDiagnostic"]
                 RunTargetTest.writeStub(testCase.stubFolder, name);
             end
             testCase.applyFixture(PathFixture(testCase.stubFolder));
@@ -366,7 +371,8 @@ classdef RunTargetTest < matlab.unittest.TestCase
             for name = ["tutorial1" "nuthos15-bartolomey" "input-fixture" ...
                     "semantics-fixture" "extension" "input-fixture-windows" ...
                     "mixture-options" "bennett1967" "groeneveld2019" ...
-                    "mixture-options-2" "edge-cases" "two-fluid-options" "two-fluid-walls"]
+                    "mixture-options-2" "edge-cases" "two-fluid-options" "two-fluid-walls" ...
+                    "fluid-diagnostic"]
                 testCase.verifyTrue(ismember(name, names), char(name));
             end
         end
@@ -375,7 +381,7 @@ classdef RunTargetTest < matlab.unittest.TestCase
             names = knownTargets();
             testCase.verifyTrue(ismember("extension", names));
             testCase.verifyTrue(ismember("input-fixture-windows", names));
-            testCase.verifyEqual(numel(names), 13);
+            testCase.verifyEqual(numel(names), 14);
         end
 
         function testExtensionTargetCallsBothExportersInOrder(testCase)

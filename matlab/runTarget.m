@@ -114,6 +114,10 @@ switch target
     case "two-fluid-walls"
         runCases("cases/two-fluid-walls.json", "upstream/openstream", ...
             "results/two-fluid-walls", ContinueOnError = true);
+    case "fluid-diagnostic"
+        runFluidDiagnostic("cases/fluid-diagnostic.json", ...
+            "cases/semantics-fixture.json", "upstream/openstream", ...
+            "results/fluid-diagnostic");
 end
 
 end
