@@ -1,0 +1,12 @@
+ID            ! Models ID                                                  > THF_FAIL_DROPDRAG_DISTORDED
+NNODES        ! Number of axial nodes                                      > 100
+FLUID         ! Fluid ID                                                   > WATER
+INTNU         ! Interfacial heat transfer model                            > RELAXATION
+RELAXX        ! Interfacial phase change relaxation time Xeq [-]           > -0.5 1.0
+RELAXCONDT    ! Interfacial condensation relaxation time [s]               >  0.5 0.5
+MOMENTLIQUID  ! Liquid momentum conservation model                         > FULL
+MOMENTGAS     ! Gas momentum conservation model                            > FULL
+MOMENTFILM    ! Film momentum conservation model                           > FULL
+MOMENTDROP    ! Drop momentum conservation model                           > FULL
+DROPDRAG     ! > DISTORDED
+END

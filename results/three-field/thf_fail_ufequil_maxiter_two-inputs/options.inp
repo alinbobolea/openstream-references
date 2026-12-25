@@ -1,0 +1,3 @@
+ID            ! Options ID                                                 > THF_FAIL_UFEQUIL_MAXITER_TWO
+UFEQUILMAXITER! > 2
+END
