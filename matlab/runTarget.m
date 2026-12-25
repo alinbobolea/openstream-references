@@ -58,8 +58,13 @@ function runTarget(target)
 %     deposition, friction, drag and onset switches, convergence limits,
 %     operating conditions, several walls and transient runs), run with
 %     ContinueOnError because a failure is an expected answer there, and with
-%     ThreeFieldExports (see threeFieldDerivedOptions).
-%     The eight last targets record a failing case in failures.json and go on
+%     ThreeFieldExports (see threeFieldDerivedOptions);
+%   - "three-field-2": the cases of cases/three-field-2.json, a second round
+%     for the three-field solver (switch values and onset-search lines that no
+%     converged case of "three-field" reached, longer marches, and several
+%     walls and transients without complete dryout or evaporation), run the
+%     same way as "three-field".
+%     The nine last targets record a failing case in failures.json and go on
 %     (see runCases).
 %
 %   The accepted names are listed by knownTargets, and every one of them has
@@ -123,6 +128,10 @@ switch target
     case "three-field"
         runCases("cases/three-field.json", "upstream/openstream", ...
             "results/three-field", ContinueOnError = true, ...
+            ThreeFieldExports = true);
+    case "three-field-2"
+        runCases("cases/three-field-2.json", "upstream/openstream", ...
+            "results/three-field-2", ContinueOnError = true, ...
             ThreeFieldExports = true);
     case "fluid-diagnostic"
         runFluidDiagnostic("cases/fluid-diagnostic.json", ...

@@ -22,6 +22,7 @@ on:
           - two-fluid-options
           - two-fluid-walls
           - three-field
+          - three-field-2
           - fluid-diagnostic
         default: tutorial1
 
