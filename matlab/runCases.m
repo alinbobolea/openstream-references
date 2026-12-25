@@ -14,12 +14,17 @@ function runCases(caseListFile, openstreamRoot, outputDir, options)
 %   lists every failed case (an empty list when none failed). An error in the
 %   case list, the input files or the overrides still stops the run: those are
 %   mistakes of the list, not failures of upstream.
+%
+%   RUNCASES(..., ThreeFieldExports = true) calls, for a three-field solver,
+%   the derived-output methods with the options of threeFieldDerivedOptions.
+%   The default keeps the calls as they are for every other target.
 
 arguments
     caseListFile (1,1) string
     openstreamRoot (1,1) string
     outputDir (1,1) string
     options.ContinueOnError (1,1) logical = false
+    options.ThreeFieldExports (1,1) logical = false
 end
 
 root = setupOpenstream(openstreamRoot);
@@ -78,7 +83,8 @@ for k = 1:numel(cases)
     files = string({prepared.modelFilePath, prepared.optionsFilePath, ...
         prepared.geometryFilePath, prepared.bcFilePath});
     failures = runGuarded( ...
-        @() solveExportAndSave(c, inputSet, root, outputDir), ...
+        @() solveExportAndSave(c, inputSet, root, outputDir, ...
+            options.ThreeFieldExports), ...
         string(c.name), files, outputDir, options.ContinueOnError, failures);
 end
 
@@ -92,7 +98,7 @@ environmentRecord(fullfile(outputDir, "environment.json"));
 
 end
 
-function solveExportAndSave(c, inputSet, root, outputDir)
+function solveExportAndSave(c, inputSet, root, outputDir, threeFieldExports)
 % Construction and solve run under the profiler; so does the export of the
 % derived outputs, with its own record of executed lines.
 [solver, coverage] = runProfiled( ...
@@ -100,14 +106,18 @@ function solveExportAndSave(c, inputSet, root, outputDir)
 result = exportSolver(solver, c);
 result.coverage = coverage;
 % The methods of one phase that take the other phase are called for the two-fluid
-% solver, with the other phase of the same stored state.
+% solver, with the other phase of the same stored state; for the three-field
+% solver with threeFieldExports, the film and drop methods with the other field
+% (threeFieldDerivedOptions).
 if isa(solver, 'Solvers.TwoFluid.TwoFluidSolver')
-    partners = ["liquidInit" "vaporInit"; "liquid" "vapor"];
+    derivedOptions = {'partners', ["liquidInit" "vaporInit"; "liquid" "vapor"]};
+elseif threeFieldExports && isa(solver, 'Solvers.ThreeField.ThreeFieldSolver')
+    derivedOptions = threeFieldDerivedOptions();
 else
-    partners = strings(0, 2);
+    derivedOptions = {};
 end
 [derived, coverageDerived] = runProfiled( ...
-    @() exportDerived(solver, partners = partners), root);
+    @() exportDerived(solver, derivedOptions{:}), root);
 result.derived = toPlain(derived);
 result.coverageDerived = coverageDerived; %#ok<STRNU> saved below
 % The direct calls of the Mixture classes that the solve never makes, with their

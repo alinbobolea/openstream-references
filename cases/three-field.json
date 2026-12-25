@@ -1,0 +1,1524 @@
+[
+  {
+    "name": "thf_baseline",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp"
+  },
+  {
+    "name": "thf_tutorial4a",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL4A",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp"
+  },
+  {
+    "name": "thf_tutorial4b",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL4B",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp"
+  },
+  {
+    "name": "thf_tutorial4c",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL4C",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp"
+  },
+  {
+    "name": "thf_tutorial4d",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL4D",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp"
+  },
+  {
+    "name": "thf_tutorial4e",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL4E",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp"
+  },
+  {
+    "name": "thf_tutorial4f",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL4F",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp"
+  },
+  {
+    "name": "thf_default_models",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTFILM": "ALGEBRAIC",
+      "MOMENTDROP": "SLIP"
+    }
+  },
+  {
+    "name": "thf_default_slip_ratio",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTFILM": "ALGEBRAIC",
+      "MOMENTDROP": "SLIP",
+      "DROPSLIP": 1.2,
+      "DROPDIAM": 0.0005
+    }
+  },
+  {
+    "name": "thf_momentfilm_equilibriums",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTFILM": "EQUILIBRIUMS"
+    }
+  },
+  {
+    "name": "thf_momentfilm_equilibrium",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTFILM": "EQUILIBRIUM"
+    }
+  },
+  {
+    "name": "thf_momentdrop_algebraic",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTDROP": "ALGEBRAIC"
+    }
+  },
+  {
+    "name": "thf_momentdrop_equilibriums",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTDROP": "EQUILIBRIUMS"
+    }
+  },
+  {
+    "name": "thf_momentdrop_equilibrium",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTDROP": "EQUILIBRIUM"
+    }
+  },
+  {
+    "name": "thf_thinfilm_large",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "THINFILMTHICK": 1.0
+    }
+  },
+  {
+    "name": "thf_thinfilm_small",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "THINFILMTHICK": 1e-12
+    }
+  },
+  {
+    "name": "thf_entrain_none",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "ENTRAINMENT": "NONE"
+    }
+  },
+  {
+    "name": "thf_govan",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "ENTRAINMENT": "GOVAN",
+      "DEPOSITION": "GOVAN"
+    }
+  },
+  {
+    "name": "thf_okawa2004",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "ENTRAINMENT": "OKAWA2004"
+    }
+  },
+  {
+    "name": "thf_okawa2004mod",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "ENTRAINMENT": "OKAWA2004MOD"
+    }
+  },
+  {
+    "name": "thf_okawagen_ramp",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "ENTRAINMENT": "OKAWAGEN",
+      "OKAWACOEFS": [
+        8900.0,
+        0.15,
+        0.0006,
+        1.1
+      ]
+    }
+  },
+  {
+    "name": "thf_deposition_none",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "DEPOSITION": "NONE"
+    }
+  },
+  {
+    "name": "thf_exchange_none",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "ENTRAINMENT": "NONE",
+      "DEPOSITION": "NONE"
+    }
+  },
+  {
+    "name": "thf_windecker_one",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "DEPENHANCEMENT": "WINDECKER",
+      "KLOC": [
+        1.5
+      ],
+      "KBLOCKRATIO": [
+        0.3
+      ],
+      "KTUNING": [
+        1.0
+      ]
+    }
+  },
+  {
+    "name": "thf_windecker_two",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "DEPENHANCEMENT": "WINDECKER",
+      "KLOC": [
+        1.5,
+        2.5
+      ],
+      "KBLOCKRATIO": [
+        0.3,
+        0.2
+      ],
+      "KTUNING": [
+        1.0,
+        0.5
+      ]
+    }
+  },
+  {
+    "name": "thf_windecker_default_kloc",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "DEPENHANCEMENT": "WINDECKER"
+    }
+  },
+  {
+    "name": "thf_thinfilmfric_laminar",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "THINFILMFRIC": "LAMINAR"
+    }
+  },
+  {
+    "name": "thf_vaporfric_constant",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "VAPORFRIC": "CONSTANT",
+      "VAPORFRICCST": 0.01
+    }
+  },
+  {
+    "name": "thf_vaporfric_wallis",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "VAPORFRIC": "WALLIS"
+    }
+  },
+  {
+    "name": "thf_vaporfric_wallisthick",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "VAPORFRIC": "WALLISTHICK"
+    }
+  },
+  {
+    "name": "thf_dropdrag_constant_high",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "DROPDRAG": "CONSTANT",
+      "DROPDRAGCOEF": 1.5
+    }
+  },
+  {
+    "name": "thf_dropdrag_constant_low",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "DROPDRAG": "CONSTANT",
+      "DROPDRAGCOEF": 0.8
+    }
+  },
+  {
+    "name": "thf_dropdrag_stokes",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "DROPDRAG": "STOKES"
+    }
+  },
+  {
+    "name": "thf_fail_dropdrag_distorded",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "DROPDRAG": "DISTORDED"
+    }
+  },
+  {
+    "name": "thf_oaf_ratio",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "OAFENTRAINED": "RATIO",
+      "OAFDROPRATIO": 0.5
+    }
+  },
+  {
+    "name": "thf_posfilm_off",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "POSFILM": false
+    }
+  },
+  {
+    "name": "thf_one_point_iteration",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "options": {
+      "MAXITER": 1
+    }
+  },
+  {
+    "name": "thf_point_iterations_at_limit",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "options": {
+      "ERRORWF": 0.0,
+      "ERRORUF": 0.0,
+      "ERRORUD": 0.0
+    }
+  },
+  {
+    "name": "thf_steady_not_converged",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "options": {
+      "SSCONVWF": 0.0,
+      "SSCONVUF": 0.0,
+      "SSCONVUD": 0.0,
+      "SSMAXITER": 15
+    }
+  },
+  {
+    "name": "thf_entnum_maxiter_low",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "options": {
+      "ENTNUMMAXITER": 3,
+      "ENTNUMTOL": 1e-08
+    }
+  },
+  {
+    "name": "thf_ufequil_maxiter_low",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTFILM": "EQUILIBRIUM"
+    },
+    "options": {
+      "UFEQUILMAXITER": 3,
+      "UFEQUILTOL": 1e-12
+    }
+  },
+  {
+    "name": "thf_udequil_maxiter_low",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTDROP": "EQUILIBRIUM"
+    },
+    "options": {
+      "UDEQUILMAXITER": 3,
+      "UDEQUILTOL": 1e-12
+    }
+  },
+  {
+    "name": "thf_fail_ufequil_maxiter_two",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTFILM": "EQUILIBRIUM"
+    },
+    "options": {
+      "UFEQUILMAXITER": 2
+    }
+  },
+  {
+    "name": "thf_relaxation_and_errors",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "options": {
+      "RELAXWF": 0.3,
+      "RELAXUF": 0.15,
+      "RELAXUD": 0.25,
+      "ERRORWF": 0.0002,
+      "ERRORUF": 0.005,
+      "ERRORUD": 0.02
+    }
+  },
+  {
+    "name": "thf_properties_psystem",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "PROPERTIES": "PSYSTEM"
+    }
+  },
+  {
+    "name": "thf_adiabatic_inlet",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          0.5,
+          3.0,
+          2.0
+        ],
+        "WPOWER": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "thf_low_power",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 60000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "thf_no_annular",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 6000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "thf_pressure_2mpa",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 2000000.0,
+        "HIN": 834000.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "thf_pressure_10mpa",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 10000000.0,
+        "HIN": 1333500.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "thf_mflow_060",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.06,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "thf_mflow_120",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.12,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "thf_walls_2_equal",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.5,
+          0.0,
+          0.5,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "thf_walls_2_heat_on_2",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "geometry": {
+      "PERIM": [
+        0.0069,
+        0.0207
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "thf_walls_3_equal",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "geometry": {
+      "PERIM": [
+        0.0092,
+        0.0092,
+        0.0092
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.3333333333333333,
+          0.0,
+          0.3333333333333333,
+          0.0,
+          0.3333333333333333,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "thf_walls_3_one_adiabatic",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "geometry": {
+      "PERIM": [
+        0.0092,
+        0.0092,
+        0.0092
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.5,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "thf_walls_5_equal",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "geometry": {
+      "PERIM": [
+        0.00552,
+        0.00552,
+        0.00552,
+        0.00552,
+        0.00552
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.2,
+          0.0,
+          0.2,
+          0.0,
+          0.2,
+          0.0,
+          0.2,
+          0.0,
+          0.2,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "thf_walls_5_heat_on_1",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "geometry": {
+      "PERIM": [
+        0.0096,
+        0.0072,
+        0.0048,
+        0.0036,
+        0.0024
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "thf_walls_2_equilibrium_film",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTFILM": "EQUILIBRIUM"
+    },
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.5,
+          0.0,
+          0.5,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "thf_fail_walls_2_negfilm",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "ENTRAINMENT": "NONE",
+      "POSFILM": false
+    },
+    "geometry": {
+      "PERIM": [
+        0.0138,
+        0.0138
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.5,
+          0.0,
+          0.5,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "thf_tr_tutorial4d",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL4D",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial2_transient.inp"
+  },
+  {
+    "name": "thf_tr_power_step",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "options": {
+      "TIMEINTERP": "linear",
+      "TSTEP": 0.25
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "TIME": 2.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "TIME": 4.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 120000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "TIME": 6.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 120000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "thf_tr_flow_ramp",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "options": {
+      "TIMEINTERP": "linear",
+      "TSTEP": 0.25
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "TIME": 2.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "TIME": 4.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.05,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "TIME": 6.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.05,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "thf_tr_power_step_default_models",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "MOMENTFILM": "ALGEBRAIC",
+      "MOMENTDROP": "SLIP"
+    },
+    "options": {
+      "TIMEINTERP": "linear",
+      "TSTEP": 0.25
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "TIME": 2.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "TIME": 4.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 120000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "TIME": 6.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 120000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "thf_tr_walls_2_power_step",
+    "solver": "Solvers.ThreeField.ThreeFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "options": {
+      "TIMEINTERP": "linear",
+      "TSTEP": 0.25
+    },
+    "geometry": {
+      "PERIM": [
+        0.0069,
+        0.0207
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "TIME": 2.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "TIME": 4.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 120000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "TIME": 6.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 120000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  }
+]

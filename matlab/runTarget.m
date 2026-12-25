@@ -52,8 +52,14 @@ function runTarget(target)
 %     the interfacial and boiling-transition models, operating conditions
 %     and transients, each with the one-wall run of the same total perimeter,
 %     and full-momentum runs as the control; run with ContinueOnError because
-%     a failure is an expected answer there.
-%     The seven last targets record a failing case in failures.json and go on
+%     a failure is an expected answer there;
+%   - "three-field": the cases of cases/three-field.json for the three-field
+%     solver (the tutorial's model sets, the momentum, entrainment,
+%     deposition, friction, drag and onset switches, convergence limits,
+%     operating conditions, several walls and transient runs), run with
+%     ContinueOnError because a failure is an expected answer there, and with
+%     ThreeFieldExports (see threeFieldDerivedOptions).
+%     The eight last targets record a failing case in failures.json and go on
 %     (see runCases).
 %
 %   The accepted names are listed by knownTargets, and every one of them has
@@ -114,6 +120,10 @@ switch target
     case "two-fluid-walls"
         runCases("cases/two-fluid-walls.json", "upstream/openstream", ...
             "results/two-fluid-walls", ContinueOnError = true);
+    case "three-field"
+        runCases("cases/three-field.json", "upstream/openstream", ...
+            "results/three-field", ContinueOnError = true, ...
+            ThreeFieldExports = true);
     case "fluid-diagnostic"
         runFluidDiagnostic("cases/fluid-diagnostic.json", ...
             "cases/semantics-fixture.json", "upstream/openstream", ...

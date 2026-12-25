@@ -53,18 +53,50 @@ function derived = exportDerived(solver, opts)
 %   recorded. No error of a method stops the export. Warnings are switched
 %   off during the export and restored after it. The summary is printed.
 %
-%   Partners. A method of one phase that takes the other phase (inputs named
-%   liquid or vapor) is called when opts.partners pairs the root of the state
-%   with the root of the other phase: a two-column string array, each row two
+%   Partners. A method of one phase or field that takes the other one (inputs
+%   named in opts.partnerNames, by default liquid or vapor; film or drop for
+%   the three-field solver) is called when opts.partners pairs the root of the
+%   state with the root of the other: a two-column string array, each row two
 %   root names whose elements of the same index belong together (in both
 %   directions), for example ["liquidInit" "vaporInit"; "liquid" "vapor"].
 %   The element of the partner root with the same index is given as the input.
 %   Without partners (the default) such a method is not called and is listed.
 %
-%   Name-value options (for the tests of this function): includePrefixes
-%   (default "Solvers."), excludedClasses (default "Solvers.AbstractField"),
-%   objectClasses (default ["Solvers.AbstractField" "Solvers.AbstractPhase"]),
-%   partners (default none).
+%   Fresh copies. opts.copyClasses names classes (with their subclasses) whose
+%   objects are copied before every call, the object of the method and every
+%   object given to it, so that a method that leaves an iterate in an object
+%   (upstream's film and drop velocity searches do) changes neither the
+%   solver's states nor the next call. The copy is MATLAB's copy(), so these
+%   classes must be matlab.mixin.Copyable.
+%
+%   Flags. opts.flags is a struct whose field names are inputs that stand after
+%   the node index, each with the values to use, for example
+%   struct('enhanced', [false true], 'opt', [0 1]). Such a trailing input is
+%   left out of the call without a node index, as zIdx is, and a method whose
+%   last two inputs are zIdx and a flag is also called once for each value
+%   (all nodes given). Each state then has
+%       variants      values, errorId, errorMessage and nodeByNode as above,
+%                     with fields <method>_<flag>_<value>, e.g.
+%                     MDEP_enhanced_0.
+%
+%   Per node. The methods named in opts.perNodeMethods are also called once
+%   for each node with that node index alone: an iterative method stops on the
+%   nodes it is asked for, so its value for one node is not the value in the
+%   call for all of them. A method with a flag is called so for each value of
+%   the flag, any other for its own call. Each state then has
+%       perNode       values, errorId and errorMessage, with fields <method>
+%                     or <method>_<flag>_<value>, the values stacked over the
+%                     nodes.
+%
+%   Without flags and perNodeMethods (the default) the states have no
+%   variants and no perNode.
+%
+%   Name-value options: includePrefixes (default "Solvers."), excludedClasses
+%   (default "Solvers.AbstractField"), objectClasses (default
+%   ["Solvers.AbstractField" "Solvers.AbstractPhase"]), partners (default
+%   none), partnerNames (default ["liquid" "vapor"]), copyClasses (default
+%   none), flags (default none), perNodeMethods (default none). The first three
+%   are for the tests of this function.
 
 arguments
     solver (1,1)
@@ -72,6 +104,10 @@ arguments
     opts.excludedClasses (1,:) string = "Solvers.AbstractField"
     opts.objectClasses (1,:) string = ["Solvers.AbstractField" "Solvers.AbstractPhase"]
     opts.partners (:,2) string = strings(0, 2)
+    opts.partnerNames (1,:) string = ["liquid" "vapor"]
+    opts.copyClasses (1,:) string = strings(1, 0)
+    opts.flags (1,1) struct = struct()
+    opts.perNodeMethods (1,:) string = strings(1, 0)
 end
 
 warningState = warning('off', 'all');
@@ -79,11 +115,14 @@ restoreWarnings = onCleanup(@() warning(warningState));
 
 partnerInputs = strings(1, 0);
 if ~isempty(opts.partners)
-    partnerInputs = ["liquid" "vapor"];
+    partnerInputs = opts.partnerNames;
 end
+flagNames = reshape(string(fieldnames(opts.flags)), 1, []);
 config = struct('includePrefixes', opts.includePrefixes, ...
     'excludedClasses', opts.excludedClasses, 'objectClasses', opts.objectClasses, ...
-    'partnerInputs', partnerInputs);
+    'partnerInputs', partnerInputs, 'copyClasses', opts.copyClasses, ...
+    'flags', opts.flags, 'omitted', ["zIdx" "skipAdjustments" flagNames], ...
+    'perNodeMethods', opts.perNodeMethods);
 
 derived = struct();
 derived.methods = struct('class', {}, 'name', {}, 'inputNames', {}, ...
@@ -222,6 +261,10 @@ order = 1:numel(methods);
 isTwall = strcmp({methods.name}, 'TWALL') & [methods.exported];
 order = [order(isTwall) order(~isTwall)];
 
+variants = struct('values', struct(), 'errorId', struct(), ...
+    'errorMessage', struct(), 'nodeByNode', struct());
+perNode = struct('values', struct(), 'errorId', struct(), 'errorMessage', struct());
+
 twall = context.twall;
 for index = order
     method = methods(index);
@@ -229,8 +272,13 @@ for index = order
         continue
     end
     name = method.name;
-    [value, id, message, byNode] = callMethod(obj, method, previous, twall, ...
-        context.nz, partner);
+    [args, givenId, givenMessage] = givenInputs(method, previous, twall, ...
+        partner, config);
+    [value, id, message, byNode] = deal([], givenId, givenMessage, false);
+    if isempty(givenId)
+        [value, id, message, byNode] = evaluate(obj, method, args, {}, {}, ...
+            context.nz, config);
+    end
     values.(name) = value;
     errorId.(name) = id;
     errorMessage.(name) = message;
@@ -238,10 +286,52 @@ for index = order
     if strcmp(name, 'TWALL') && isempty(id)
         twall = firstOutput(value);
     end
+
+    % The calls with a flag, and the calls node by node; inputs that cannot
+    % be given are recorded for them too.
+    flag = flagOf(method, config);
+    tails = {{}};
+    labels = {name};
+    if strlength(flag) > 0
+        settings = reshape(config.flags.(char(flag)), 1, []);
+        tails = arrayfun(@(s) {s}, settings, 'UniformOutput', false);
+        labels = arrayfun(@(s) sprintf('%s_%s_%d', name, char(flag), s), ...
+            double(settings), 'UniformOutput', false);
+    end
+    for t = 1:numel(tails)
+        label = labels{t};
+        if strlength(flag) > 0
+            [v, i, m, b] = deal([], givenId, givenMessage, false);
+            if isempty(givenId) && isfinite(context.nz)
+                [v, i, m, b] = evaluate(obj, method, args, ...
+                    {(1:context.nz).'}, tails{t}, context.nz, config);
+            end
+            variants.values.(label) = v;
+            variants.errorId.(label) = i;
+            variants.errorMessage.(label) = m;
+            variants.nodeByNode.(label) = b;
+        end
+        if any(strcmp(name, config.perNodeMethods)) && hasInput(method, 'zIdx')
+            [v, i, m] = deal([], givenId, givenMessage);
+            if isempty(givenId) && isfinite(context.nz)
+                [v, i, m] = evaluatePerNode(obj, method, args, tails{t}, ...
+                    context.nz, config);
+            end
+            perNode.values.(label) = v;
+            perNode.errorId.(label) = i;
+            perNode.errorMessage.(label) = m;
+        end
+    end
 end
 
 state = struct('values', values, 'errorId', errorId, ...
     'errorMessage', errorMessage, 'nodeByNode', nodeByNode);
+if ~isempty(fieldnames(config.flags))
+    state.variants = variants;
+end
+if ~isempty(config.perNodeMethods)
+    state.perNode = perNode;
+end
 end
 
 function value = firstOutput(value)
@@ -259,7 +349,7 @@ shortName = regexprep(mc.Name, '^.*\.', '');
 list = struct('class', {}, 'name', {}, 'inputNames', {}, 'outputNames', {}, ...
     'exported', {}, 'reason', {});
 provided = ["twall" "UPold" "MCTold" config.partnerInputs];
-omitted = ["zIdx" "skipAdjustments"];
+omitted = config.omitted;
 
 for k = 1:numel(mc.MethodList)
     method = mc.MethodList(k);
@@ -295,82 +385,115 @@ for k = 1:numel(mc.MethodList)
 end
 end
 
-function [value, id, message, byNode] = callMethod(obj, method, previous, twall, nz, partner)
-% One method of one state: its value, error identifier, message, and whether
-% it was built node by node.
+function [value, id, message, byNode] = evaluate(obj, method, args, nodes, tail, nz, config)
+% One call of one method of one state: its value, error identifier, message,
+% and whether it was built node by node. The call gets ARGS, then NODES (the
+% node index, or nothing for the method's own), then TAIL (the value of a
+% flag, or nothing).
 value = [];
 id = '';
 message = '';
 byNode = false;
 
-[args, id, message] = givenInputs(method, previous, twall, partner);
-if ~isempty(id)
-    return
-end
-
 outputCount = max(1, numel(method.outputNames));
 try
     outputs = cell(1, outputCount);
-    [outputs{1:outputCount}] = feval(method.name, obj, args{:});
+    [outputs{1:outputCount}] = callFresh(obj, method.name, [args nodes tail], config);
     value = packOutputs(outputs, method.outputNames);
 catch wholeError
-    value = [];
     id = wholeError.identifier;
     message = wholeError.message;
     if ~hasInput(method, 'zIdx') || ~isfinite(nz)
         return
     end
-    try
-        outputs = nodeByNodeOutputs(obj, method, args, nz, outputCount);
-        value = packOutputs(outputs, method.outputNames);
+    [nodeValue, nodeId] = evaluatePerNode(obj, method, args, tail, nz, config);
+    if isempty(nodeId)
+        value = nodeValue;
         id = '';
         message = '';
         byNode = true;
-    catch
-        value = [];
     end
 end
 end
 
-function [args, id, message] = givenInputs(method, previous, twall, partner)
-% The inputs of a call, in declared order, without trailing zIdx and
-% skipAdjustments; id and message say why they cannot be given.
+function [value, id, message] = evaluatePerNode(obj, method, args, tail, nz, config)
+% The value of a method built from one call per node, with TAIL after the node
+% index, or [] with the error of the first node that failed.
+value = [];
+id = '';
+message = '';
+outputCount = max(1, numel(method.outputNames));
+try
+    outputs = nodeByNodeOutputs(obj, method, args, tail, nz, outputCount, config);
+    value = packOutputs(outputs, method.outputNames);
+catch nodeError
+    id = nodeError.identifier;
+    message = nodeError.message;
+end
+end
+
+function varargout = callFresh(obj, name, args, config)
+% NAME of OBJ with ARGS, the object and every object among ARGS replaced by a
+% copy when their class is one of config.copyClasses.
+args = cellfun(@(a) freshCopy(a, config), args, 'UniformOutput', false);
+[varargout{1:nargout}] = feval(name, freshCopy(obj, config), args{:});
+end
+
+function value = freshCopy(value, config)
+if isobject(value) && isscalar(value) && isOfClass(value, config.copyClasses)
+    value = copy(value);
+end
+end
+
+function flag = flagOf(method, config)
+% The flag of a method whose last two inputs are zIdx and one of the flags, or
+% "".
+flag = "";
+names = reshape(string(method.inputNames), 1, []);
+if numel(names) >= 2 && names(end-1) == "zIdx" && isfield(config.flags, char(names(end)))
+    flag = names(end);
+end
+end
+
+function [args, id, message] = givenInputs(method, previous, twall, partner, config)
+% The inputs of a call, in declared order, without the trailing ones that are
+% left out (zIdx, skipAdjustments and the flags); id and message say why they
+% cannot be given.
 args = {};
 id = '';
 message = '';
 names = reshape(string(method.inputNames), 1, []);
-while ~isempty(names) && any(names(end) == ["zIdx" "skipAdjustments"])
+while ~isempty(names) && any(names(end) == config.omitted)
     names(end) = [];
 end
 for k = 1:numel(names)
-    switch names(k)
-        case "twall"
-            if isempty(twall)
-                id = 'References:NoWallTemperature';
-                message = 'TWALL gave no value for this state';
-                return
-            end
-            args{end+1} = twall; %#ok<AGROW>
-        case {"liquid", "vapor"}
-            if isempty(partner)
-                id = 'References:NoPartner';
-                message = 'the state has no other phase to give';
-                return
-            end
-            args{end+1} = partner; %#ok<AGROW>
-        case {"UPold", "MCTold"}
-            field = extractBefore(names(k), "old");
-            if isempty(previous)
-                id = 'References:NoPreviousState';
-                message = 'the first stored state of a root has no previous state';
-                return
-            end
-            if ~isfield(previous.values, field) || ~isempty(previous.errorId.(field))
-                id = 'References:NoPreviousState';
-                message = sprintf('%s of the previous state is not available', field);
-                return
-            end
-            args{end+1} = previous.values.(field); %#ok<AGROW>
+    if names(k) == "twall"
+        if isempty(twall)
+            id = 'References:NoWallTemperature';
+            message = 'TWALL gave no value for this state';
+            return
+        end
+        args{end+1} = twall; %#ok<AGROW>
+    elseif names(k) == "UPold" || names(k) == "MCTold"
+        field = extractBefore(names(k), "old");
+        if isempty(previous)
+            id = 'References:NoPreviousState';
+            message = 'the first stored state of a root has no previous state';
+            return
+        end
+        if ~isfield(previous.values, field) || ~isempty(previous.errorId.(field))
+            id = 'References:NoPreviousState';
+            message = sprintf('%s of the previous state is not available', field);
+            return
+        end
+        args{end+1} = previous.values.(field); %#ok<AGROW>
+    elseif any(names(k) == config.partnerInputs)
+        if isempty(partner)
+            id = 'References:NoPartner';
+            message = 'the state has no other phase to give';
+            return
+        end
+        args{end+1} = partner; %#ok<AGROW>
     end
 end
 end
@@ -389,14 +512,16 @@ else
 end
 end
 
-function outputs = nodeByNodeOutputs(obj, method, args, nz, outputCount)
+function outputs = nodeByNodeOutputs(obj, method, args, tail, nz, outputCount, config)
 % One call per node; the node index goes where zIdx stands (after the other
-% inputs), and every numeric input with nz rows gives that node's row.
+% inputs), then TAIL, and every numeric input with nz rows gives that node's
+% row.
 parts = cell(nz, outputCount);
 for node = 1:nz
     nodeArgs = cellfun(@(a) rowOf(a, node, nz), args, 'UniformOutput', false);
     nodeOutputs = cell(1, outputCount);
-    [nodeOutputs{1:outputCount}] = feval(method.name, obj, nodeArgs{:}, node);
+    [nodeOutputs{1:outputCount}] = callFresh(obj, method.name, ...
+        [nodeArgs {node} tail], config);
     parts(node, :) = nodeOutputs;
 end
 outputs = cell(1, outputCount);
@@ -438,6 +563,12 @@ for name = reshape(string(fieldnames(derived)), 1, [])
     failures = strings(1, 0);
     for k = 1:numel(states)
         failures = [failures, failedMethods(states(k).errorId)]; %#ok<AGROW>
+        for extra = ["variants" "perNode"]
+            if isfield(states(k), extra)
+                failures = [failures, failedMethods( ...
+                    states(k).(extra).errorId, extra)]; %#ok<AGROW>
+            end
+        end
         for child = reshape(string(fieldnames(states(k).children)), 1, [])
             failures = [failures, failedMethods(states(k).children.(child).errorId, child)]; %#ok<AGROW>
         end

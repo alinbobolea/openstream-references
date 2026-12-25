@@ -21,6 +21,7 @@ on:
           - edge-cases
           - two-fluid-options
           - two-fluid-walls
+          - three-field
           - fluid-diagnostic
         default: tutorial1
 

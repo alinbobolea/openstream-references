@@ -21,17 +21,46 @@ function calibration = calibrateProfiler()
 %   a statement continued with "...", and for signature, import, else, case, otherwise,
 %   catch and end lines, so that the lines an upstream file requires of a case
 %   are decided from MATLAB's own output.
+%
+%   The elseif lines are in a second class, Calibration.ProfilerSampleElseif,
+%   run in the same way; its record is in the fields elseifSourceFile,
+%   elseifSourceLines, elseifReportedLines, elseifFunctions and elseifEntries,
+%   which mean what the fields without the prefix mean for the first class.
 
 sourceFile = which('Calibration.ProfilerSample');
 if isempty(sourceFile)
     error('References:CalibrationSampleMissing', ...
         'Calibration.ProfilerSample is not on the path');
 end
+elseifFile = which('Calibration.ProfilerSampleElseif');
+if isempty(elseifFile)
+    error('References:CalibrationSampleMissing', ...
+        'Calibration.ProfilerSampleElseif is not on the path');
+end
 matlabFolder = fileparts(fileparts(sourceFile));
 
 [~, coverage] = runProfiled(@runSample, matlabFolder);
 
-relative = "+Calibration/ProfilerSample.m";
+first = sampleRecord(coverage, "+Calibration/ProfilerSample.m", sourceFile);
+second = sampleRecord(coverage, "+Calibration/ProfilerSampleElseif.m", elseifFile);
+
+calibration = struct();
+calibration.sourceFile = first.sourceFile;
+calibration.matlabVersion = version;
+calibration.sourceLines = first.sourceLines;
+calibration.reportedLines = first.reportedLines;
+calibration.functions = first.functions;
+calibration.entries = first.entries;
+calibration.elseifSourceFile = second.sourceFile;
+calibration.elseifSourceLines = second.sourceLines;
+calibration.elseifReportedLines = second.reportedLines;
+calibration.elseifFunctions = second.functions;
+calibration.elseifEntries = second.entries;
+
+end
+
+function record = sampleRecord(coverage, relative, sourceFile)
+% What the profiler reported for one sample file, with its tagged lines.
 index = find(strcmp({coverage.file}, char(relative)), 1);
 reported = zeros(0, 1);
 functions = cell(0, 1);
@@ -41,20 +70,14 @@ if ~isempty(index)
 end
 
 lines = readlines(sourceFile);
-entries = taggedLines(lines, reported);
 
-calibration = struct();
-calibration.sourceFile = char(relative);
-calibration.matlabVersion = version;
-calibration.sourceLines = numel(lines);
-calibration.reportedLines = reported;
-calibration.functions = functions;
-calibration.entries = entries;
-
+record = struct('sourceFile', char(relative), 'sourceLines', numel(lines), ...
+    'reportedLines', reported, 'functions', {functions}, ...
+    'entries', taggedLines(lines, reported));
 end
 
 function ok = runSample()
-% The calls whose executed lines are known: see the tags in the class. The value only
+% The calls whose executed lines are known: see the tags in the classes. The value only
 % gives runProfiled something to return.
 ok = true;
 sample = Calibration.ProfilerSample(5);
@@ -65,6 +88,10 @@ sample.continued();
 sample.looped();
 sample.guarded();
 sample.withLocalCall();
+second = Calibration.ProfilerSampleElseif();
+second.taken(2);
+second.notTaken(3);
+second.notReached(1);
 end
 
 function entries = taggedLines(lines, reported)

@@ -79,6 +79,7 @@ workflow** also runs one target and opens a pull request with the results:
 | `edge-cases` | `cases/edge-cases.json`: six input-file cases for the Mixture solver at the edge of what it is expected to run: an inlet enthalpy just below the saturated vapor enthalpy and one above it (steady), an inlet enthalpy ramp that crosses it (transient), and two walls with the DOUGALL post-transition model while only the first wall is past the boiling transition, with the same case under VAPOR and a one-wall DOUGALL case as controls. A failing case is recorded and the run goes on | `results/edge-cases/` |
 | `two-fluid-options` | `cases/two-fluid-options.json`: input-file cases for the two-fluid solver on a TUTORIAL1 variant: every member of every model switch it reads (each on its own), a pairwise cover of those switches, numeric sweeps of the model and the options (low and high), operating conditions (pressure, mass flow rate, power, inlet enthalpy), two and three walls, flow regimes and the critical boiling transition, pairs with the SATURATED and the PSYSTEM property model, runs that do not converge, and transient runs; the methods of one phase that take the other phase are called with the other phase of the same stored state | `results/two-fluid-options/` |
 | `two-fluid-walls` | `cases/two-fluid-walls.json`: input-file cases for the two-fluid solver with one to ten walls on a TUTORIAL1 variant: the momentum models that do not form the wall force (mixture and slip, in every combination) over equal and unequal walls, heat on one wall or split, unequal perimeters, the interfacial and boiling-transition models, operating conditions and transients, each with the one-wall run of the same total perimeter, and full-momentum runs as the control | `results/two-fluid-walls/` |
+| `three-field` | `cases/three-field.json`: input-file cases for the three-field solver on a TUTORIAL1 variant: the model sets of the tutorial of the solver, the momentum, entrainment, deposition, friction, drag and onset switches, convergence limits, operating conditions, one to ten walls and transient runs. A failing case is recorded and the run goes on | `results/three-field/` |
 | `fluid-diagnostic` | `cases/fluid-diagnostic.json`: the names of 17 cases of the semantics fixture that call the fluid property methods. `runFluidDiagnostic` runs them twice in one MATLAB process whose home folder is new and empty, writes every value as the hexadecimal digits of the double (`values.txt`), and, through the Python interface of that process, the version and build of CoolProp, the values of the fluid property class's sequence for the pressures of the cases with the tabulated and with the exact backend, the interpolation table files the process built (copied to `tables/`), the files mapped into the process, the environment variables that change library loading and the rounding mode (`process-diagnostics.txt`, from `support/processDiagnostics.py`); it is the same sequence as the runner diagnostics, so the two files can be compared | `results/fluid-diagnostic/` |
 
 The workflow also writes `results/<target>/pip-freeze.txt` (the Python
@@ -273,6 +274,11 @@ Besides the fields above, each result of `runCases` and `runDatasetCases` has:
   `nodeByNode` marks the values built with one call per node, for methods that
   fail for several nodes at once. The exact rules are in the header comment of
   `matlab/exportDerived.m`.
+  For the target `three-field` the film and drop methods that take the other
+  field are called with it, every call works on a fresh copy of the field, the
+  methods with an `enhanced` or `opt` input are also called with each value
+  (`variants`), and the iterative methods are also called node by node
+  (`perNode`).
 - `coverageDerived`: the same record as `coverage`, for the calls of the
   derived-output export.
 - `probes` and `coverageProbes`: for a Mixture solver, four direct calls that no solve makes (a `Mixture` built with its two arguments, `CHF` at some nodes, `copyFlowProperties` with `all = true`, and a copy into an object that is not on the mesh, whose error is the answer) and the lines they executed; the rules are in the header comment of `matlab/exportProbes.m`. An empty struct for the other solvers.
@@ -281,13 +287,15 @@ Besides the fields above, each result of `runCases` and `runDatasetCases` has:
 the class `Calibration.ProfilerSample`, which has lines that are known to run
 and lines that are known not to, is run under the profiler, and the file says
 which of its lines the profiler reported (statements, and signature, `import`, `case`,
-`else`, `catch`, `end` and continued-statement lines).
+`else`, `catch`, `end` and continued-statement lines). A second class,
+`Calibration.ProfilerSampleElseif`, is run the same way for the `elseif` lines;
+its record is in the fields `elseif*` of the same struct.
 
 ## Cases that fail
 
 `runCases` and `runDatasetCases` stop at the first case that errors, unless they are
 called with `ContinueOnError = true`, as the targets `mixture-options`, `mixture-options-2`, `edge-cases`, `two-fluid-options`, `two-fluid-walls`,
-`bennett1967` and `groeneveld2019` do. A case whose solve or export errors is then recorded and the
+`three-field`, `bennett1967` and `groeneveld2019` do. A case whose solve or export errors is then recorded and the
 run goes on: `failures.json` in the results folder lists, for each failed case, its
 `name`, the `identifier` and `message` of the error and `where` it was raised (an empty
 list `[]` when no case failed), and the input files of the failed case are copied to
