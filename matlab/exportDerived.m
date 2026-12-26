@@ -91,12 +91,21 @@ function derived = exportDerived(solver, opts)
 %   Without flags and perNodeMethods (the default) the states have no
 %   variants and no perNode.
 %
+%   Children of fields. With opts.childrenOfFields true, a child is given the
+%   partner of its state (the base film and the wave of a four-field film take
+%   the drop), and when the class of the state is one of opts.copyClasses the
+%   child is called on a fresh copy of its parent, not on a copy of itself: a
+%   child that reads its parent (the base film reads the composite film, which
+%   reads the base film) then sees what the call changed in it. Without the
+%   option (the default) a child gets no partner and is copied on its own.
+%
 %   Name-value options: includePrefixes (default "Solvers."), excludedClasses
 %   (default "Solvers.AbstractField"), objectClasses (default
 %   ["Solvers.AbstractField" "Solvers.AbstractPhase"]), partners (default
 %   none), partnerNames (default ["liquid" "vapor"]), copyClasses (default
-%   none), flags (default none), perNodeMethods (default none). The first three
-%   are for the tests of this function.
+%   none), flags (default none), perNodeMethods (default none),
+%   childrenOfFields (default false). The first three are for the tests of
+%   this function.
 
 arguments
     solver (1,1)
@@ -108,6 +117,7 @@ arguments
     opts.copyClasses (1,:) string = strings(1, 0)
     opts.flags (1,1) struct = struct()
     opts.perNodeMethods (1,:) string = strings(1, 0)
+    opts.childrenOfFields (1,1) logical = false
 end
 
 warningState = warning('off', 'all');
@@ -122,7 +132,7 @@ config = struct('includePrefixes', opts.includePrefixes, ...
     'excludedClasses', opts.excludedClasses, 'objectClasses', opts.objectClasses, ...
     'partnerInputs', partnerInputs, 'copyClasses', opts.copyClasses, ...
     'flags', opts.flags, 'omitted', ["zIdx" "skipAdjustments" flagNames], ...
-    'perNodeMethods', opts.perNodeMethods);
+    'perNodeMethods', opts.perNodeMethods, 'parent', [], 'childName', "");
 
 derived = struct();
 derived.methods = struct('class', {}, 'name', {}, 'inputNames', {}, ...
@@ -148,7 +158,15 @@ for rootName = rootNames(solver, config)
                 previousChild = previous.children.(childName);
             end
             context = struct('twall', {twall}, 'nz', numberOfNodes(obj, NaN));
-            [childState, childMethods] = oneObject(child, previousChild, context, config);
+            childConfig = config;
+            childPartner = [];
+            if opts.childrenOfFields
+                childConfig.parent = obj;
+                childConfig.childName = childName;
+                childPartner = partner;
+            end
+            [childState, childMethods] = oneObject(child, previousChild, context, ...
+                childConfig, childPartner);
             [seenClasses, derived.methods] = addMethods(seenClasses, derived.methods, ...
                 class(child), childMethods);
             children.(childName) = childState;
@@ -436,7 +454,13 @@ function varargout = callFresh(obj, name, args, config)
 % NAME of OBJ with ARGS, the object and every object among ARGS replaced by a
 % copy when their class is one of config.copyClasses.
 args = cellfun(@(a) freshCopy(a, config), args, 'UniformOutput', false);
-[varargout{1:nargout}] = feval(name, freshCopy(obj, config), args{:});
+if ~isempty(config.parent) && isOfClass(config.parent, config.copyClasses)
+    parent = copy(config.parent);
+    target = parent.(config.childName);
+else
+    target = freshCopy(obj, config);
+end
+[varargout{1:nargout}] = feval(name, target, args{:});
 end
 
 function value = freshCopy(value, config)

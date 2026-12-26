@@ -1,4 +1,4 @@
-function result = exportSolver(solver, caseDef)
+function result = exportSolver(solver, caseDef, opts)
 %EXPORTSOLVER Export a solved OpenSTREAM solver as plain MATLAB data.
 %
 %   RESULT = EXPORTSOLVER(SOLVER, CASEDEF) returns a struct with fields:
@@ -18,9 +18,19 @@ function result = exportSolver(solver, caseDef)
 %   tests/integration/SolverIntegrationTest.m. Upstream's list has
 %   "film.basefilm", which never matches: the four-field film property is
 %   named "base". "film.base" is therefore added here.
+%
+%   RESULT = EXPORTSOLVER(..., extraPaths = PATHS) adds the field paths PATHS
+%   to the compared ones, for quantities that are not stored (the composite
+%   film of the four-field solver is computed when it is read).
+
+arguments
+    solver (1,1)
+    caseDef
+    opts.extraPaths (1,:) string = strings(1, 0)
+end
 
 COMPARED = ["mixture" "mixture.liquid" "mixture.vapor" "liquid" "vapor" ...
-    "film" "drop" "film.basefilm" "film.wave" "film.base"];
+    "film" "drop" "film.basefilm" "film.wave" "film.base" opts.extraPaths];
 QUANTITIES = {'W', 'U', 'H'};
 
 result = struct();

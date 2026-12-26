@@ -23,6 +23,8 @@ on:
           - two-fluid-walls
           - three-field
           - three-field-2
+          - four-field
+          - four-field-spread
           - fluid-diagnostic
         default: tutorial1
 

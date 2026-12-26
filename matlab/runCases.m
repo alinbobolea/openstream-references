@@ -18,6 +18,11 @@ function runCases(caseListFile, openstreamRoot, outputDir, options)
 %   RUNCASES(..., ThreeFieldExports = true) calls, for a three-field solver,
 %   the derived-output methods with the options of threeFieldDerivedOptions.
 %   The default keeps the calls as they are for every other target.
+%
+%   RUNCASES(..., FourFieldExports = true) does the same for a four-field
+%   solver with fourFieldDerivedOptions, and also saves in compared the W, U
+%   and H of every pseudo-time state (filmInit, its base film and wave, and
+%   dropInit).
 
 arguments
     caseListFile (1,1) string
@@ -25,6 +30,7 @@ arguments
     outputDir (1,1) string
     options.ContinueOnError (1,1) logical = false
     options.ThreeFieldExports (1,1) logical = false
+    options.FourFieldExports (1,1) logical = false
 end
 
 root = setupOpenstream(openstreamRoot);
@@ -84,7 +90,7 @@ for k = 1:numel(cases)
         prepared.geometryFilePath, prepared.bcFilePath});
     failures = runGuarded( ...
         @() solveExportAndSave(c, inputSet, root, outputDir, ...
-            options.ThreeFieldExports), ...
+            options.ThreeFieldExports, options.FourFieldExports), ...
         string(c.name), files, outputDir, options.ContinueOnError, failures);
 end
 
@@ -98,12 +104,19 @@ environmentRecord(fullfile(outputDir, "environment.json"));
 
 end
 
-function solveExportAndSave(c, inputSet, root, outputDir, threeFieldExports)
+function solveExportAndSave(c, inputSet, root, outputDir, threeFieldExports, ...
+    fourFieldExports)
 % Construction and solve run under the profiler; so does the export of the
 % derived outputs, with its own record of executed lines.
 [solver, coverage] = runProfiled( ...
     @() constructAndSolve(c.solver, inputSet), root);
-result = exportSolver(solver, c);
+% The four-field solver is a three-field solver, so it is asked for first.
+fourField = fourFieldExports && isa(solver, 'Solvers.FourField.FourFieldSolver');
+extraPaths = strings(1, 0);
+if fourField
+    extraPaths = ["filmInit" "filmInit.base" "filmInit.wave" "dropInit"];
+end
+result = exportSolver(solver, c, extraPaths = extraPaths);
 result.coverage = coverage;
 % The methods of one phase that take the other phase are called for the two-fluid
 % solver, with the other phase of the same stored state; for the three-field
@@ -111,6 +124,8 @@ result.coverage = coverage;
 % (threeFieldDerivedOptions).
 if isa(solver, 'Solvers.TwoFluid.TwoFluidSolver')
     derivedOptions = {'partners', ["liquidInit" "vaporInit"; "liquid" "vapor"]};
+elseif fourField
+    derivedOptions = fourFieldDerivedOptions();
 elseif threeFieldExports && isa(solver, 'Solvers.ThreeField.ThreeFieldSolver')
     derivedOptions = threeFieldDerivedOptions();
 else

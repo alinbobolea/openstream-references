@@ -135,6 +135,17 @@ classdef RunTargetTest < matlab.unittest.TestCase
                         "upstream/openstream" "results/three-field-2" ...
                         "ContinueOnError" string(true) ...
                         "ThreeFieldExports" string(true)]};
+                case "four-field"
+                    calls = {'runCases', ["cases/four-field.json" ...
+                        "upstream/openstream" "results/four-field" ...
+                        "ContinueOnError" string(true) ...
+                        "FourFieldExports" string(true)]};
+                case "four-field-spread"
+                    % stubTheExporters sets the run identifier to 42.
+                    calls = {'runCases', ["cases/four-field-spread.json" ...
+                        "upstream/openstream" "results/four-field-spread/run-42" ...
+                        "ContinueOnError" string(true) ...
+                        "FourFieldExports" string(true)]};
                 case "fluid-diagnostic"
                     calls = {'runFluidDiagnostic', ["cases/fluid-diagnostic.json" ...
                         "cases/semantics-fixture.json" "upstream/openstream" ...
@@ -328,6 +339,9 @@ classdef RunTargetTest < matlab.unittest.TestCase
                 RunTargetTest.writeStub(testCase.stubFolder, name);
             end
             testCase.applyFixture(PathFixture(testCase.stubFolder));
+            before = getenv('GITHUB_RUN_ID');
+            setenv('GITHUB_RUN_ID', '42');
+            testCase.addTeardown(@() setenv('GITHUB_RUN_ID', before));
             RunTargetTest.clearCalls();
             testCase.addTeardown(@RunTargetTest.clearCalls);
         end
@@ -382,7 +396,8 @@ classdef RunTargetTest < matlab.unittest.TestCase
                     "semantics-fixture" "extension" "input-fixture-windows" ...
                     "mixture-options" "bennett1967" "groeneveld2019" ...
                     "mixture-options-2" "edge-cases" "two-fluid-options" "two-fluid-walls" ...
-                    "three-field" "three-field-2" "fluid-diagnostic"]
+                    "three-field" "three-field-2" "four-field" "four-field-spread" ...
+                    "fluid-diagnostic"]
                 testCase.verifyTrue(ismember(name, names), char(name));
             end
         end
@@ -391,7 +406,7 @@ classdef RunTargetTest < matlab.unittest.TestCase
             names = knownTargets();
             testCase.verifyTrue(ismember("extension", names));
             testCase.verifyTrue(ismember("input-fixture-windows", names));
-            testCase.verifyEqual(numel(names), 16);
+            testCase.verifyEqual(numel(names), 18);
         end
 
         function testExtensionTargetCallsBothExportersInOrder(testCase)
@@ -592,6 +607,16 @@ classdef RunTargetTest < matlab.unittest.TestCase
                         expected{k, 2}, sprintf('%s: %s', char(target), expected{k, 1}));
                 end
             end
+        end
+
+        function testASpreadRunOutsideTheWorkflowIsNamedLocal(testCase)
+            testCase.stubTheExporters();
+            setenv('GITHUB_RUN_ID', '');
+            runTarget("four-field-spread");
+            calls = testCase.recorded();
+            testCase.assertNumElements(calls, 1);
+            args = RunTargetTest.argumentTexts(calls{1}{2});
+            testCase.verifyEqual(args(3), "results/four-field-spread/run-local");
         end
 
         function testSemanticsTargetCallsOnlyItsExporter(testCase)

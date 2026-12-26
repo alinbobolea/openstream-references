@@ -63,8 +63,18 @@ function runTarget(target)
 %     for the three-field solver (switch values and onset-search lines that no
 %     converged case of "three-field" reached, longer marches, and several
 %     walls and transients without complete dryout or evaporation), run the
-%     same way as "three-field".
-%     The nine last targets record a failing case in failures.json and go on
+%     same way as "three-field";
+%   - "four-field": the cases of cases/four-field.json for the four-field
+%     solver (the tutorial's model sets, the base film, wave and drop momentum,
+%     onset, thickness, frequency, entrainment, deposition, friction and drag
+%     switches, convergence limits, operating conditions, several walls and
+%     transient runs), run with ContinueOnError and FourFieldExports (see
+%     fourFieldDerivedOptions);
+%   - "four-field-spread": the one case of cases/four-field-spread.json, the
+%     standard four-field run, run the same way; each run of the target saves
+%     to results/four-field-spread/run-<GITHUB_RUN_ID>, so that runs on
+%     different machines are kept side by side.
+%     The eleven last targets record a failing case in failures.json and go on
 %     (see runCases).
 %
 %   The accepted names are listed by knownTargets, and every one of them has
@@ -133,12 +143,28 @@ switch target
         runCases("cases/three-field-2.json", "upstream/openstream", ...
             "results/three-field-2", ContinueOnError = true, ...
             ThreeFieldExports = true);
+    case "four-field"
+        runCases("cases/four-field.json", "upstream/openstream", ...
+            "results/four-field", ContinueOnError = true, ...
+            FourFieldExports = true);
+    case "four-field-spread"
+        runCases("cases/four-field-spread.json", "upstream/openstream", ...
+            "results/four-field-spread/run-" + runLabel(), ...
+            ContinueOnError = true, FourFieldExports = true);
     case "fluid-diagnostic"
         runFluidDiagnostic("cases/fluid-diagnostic.json", ...
             "cases/semantics-fixture.json", "upstream/openstream", ...
             "results/fluid-diagnostic");
 end
 
+end
+
+function label = runLabel()
+% The identifier of the workflow run, or "local" outside the workflow.
+label = string(getenv('GITHUB_RUN_ID'));
+if label == ""
+    label = "local";
+end
 end
 
 function runExtension()

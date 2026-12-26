@@ -1,0 +1,204 @@
+classdef FourFieldCaseListTest < matlab.unittest.TestCase
+    %FOURFIELDCASELISTTEST Checks of the case lists of the targets four-field
+    % (cases/four-field.json) and four-field-spread
+    % (cases/four-field-spread.json): the cases are cases of the four-field
+    % solver with unique names, every wall layout keeps the total perimeter of
+    % the one-wall channel and power fractions that add up to one, the default
+    % drop model is among the cases, every transient case has a changing
+    % boundary condition, and the spread case is the baseline case under
+    % another name. Where upstream's code is on the path (the tests job checks
+    % it out), both lists also pass validateCaseList.
+    %
+    % Each check is a function of a list, run on the real list and on the same
+    % list with one fault, so that the check is seen to fail.
+
+    properties
+        list
+        spread
+    end
+
+    methods (TestClassSetup)
+
+        function addPathsAndReadList(testCase)
+            import matlab.unittest.fixtures.PathFixture
+            here = fileparts(mfilename('fullpath'));
+            testCase.applyFixture(PathFixture(fullfile(here, '..', 'matlab')));
+            testCase.list = FourFieldCaseListTest.read('four-field.json');
+            testCase.spread = FourFieldCaseListTest.read('four-field-spread.json');
+        end
+
+    end
+
+    methods (Static)
+
+        function list = read(file)
+            here = fileparts(mfilename('fullpath'));
+            raw = jsondecode(fileread(fullfile(here, '..', 'cases', file)));
+            if iscell(raw)
+                list = reshape(raw, 1, []);
+            else
+                list = num2cell(reshape(raw, 1, []));
+            end
+        end
+
+        function names = names(list)
+            names = strings(1, numel(list));
+            for k = 1:numel(list)
+                names(k) = string(list{k}.name);
+            end
+        end
+
+        function problems = nameProblems(list)
+            problems = strings(1, 0);
+            names = FourFieldCaseListTest.names(list);
+            if numel(unique(names)) ~= numel(names)
+                problems(end+1) = "two cases have one name";
+            end
+            for k = 1:numel(list)
+                if ~startsWith(names(k), "ffd_")
+                    problems(end+1) = names(k) + ": no prefix ffd_"; %#ok<AGROW>
+                end
+                if string(list{k}.solver) ~= "Solvers.FourField.FourFieldSolver"
+                    problems(end+1) = names(k) + ": not the four-field solver"; %#ok<AGROW>
+                end
+            end
+        end
+
+        function problems = wallProblems(list)
+            problems = strings(1, 0);
+            for k = 1:numel(list)
+                c = list{k};
+                name = string(c.name);
+                perim = 0.0276;
+                if isfield(c, 'geometry') && isfield(c.geometry, 'PERIM')
+                    perim = c.geometry.PERIM(:)';
+                end
+                if abs(sum(perim) - 0.0276) > 1e-12
+                    problems(end+1) = name + ": total perimeter"; %#ok<AGROW>
+                end
+                if ~isfield(c, 'boundaryConditions')
+                    continue
+                end
+                for e = 1:numel(c.boundaryConditions)
+                    if iscell(c.boundaryConditions)
+                        entry = c.boundaryConditions{e};
+                    else
+                        entry = c.boundaryConditions(e);
+                    end
+                    if numel(entry.WPOWER) ~= numel(entry.WMESH) * numel(perim)
+                        problems(end+1) = name + ": number of power fractions"; %#ok<AGROW>
+                    end
+                    if abs(sum(entry.WPOWER) - 1) > 1e-12
+                        problems(end+1) = name + ": power fractions add up wrong"; %#ok<AGROW>
+                    end
+                end
+            end
+        end
+
+        function problems = defaultDropProblems(list)
+            problems = strings(1, 0);
+            index = find(FourFieldCaseListTest.names(list) == "ffd_drop_slip", 1);
+            if isempty(index)
+                problems(end+1) = "no case ffd_drop_slip";
+            elseif ~isfield(list{index}, 'model') ...
+                    || string(list{index}.model.MOMENTDROP) ~= "SLIP"
+                problems(end+1) = "ffd_drop_slip does not set SLIP";
+            end
+        end
+
+        function problems = transientProblems(list)
+            % A case ffd_tr_* reads a transient file, or has a boundary
+            % condition that changes in time.
+            problems = strings(1, 0);
+            names = FourFieldCaseListTest.names(list);
+            count = 0;
+            for k = 1:numel(list)
+                c = list{k};
+                if ~startsWith(names(k), "ffd_tr_")
+                    continue
+                end
+                count = count + 1;
+                if contains(string(c.bcFile), "transient")
+                    continue
+                end
+                if ~isfield(c, 'boundaryConditions') || numel(c.boundaryConditions) < 2
+                    problems(end+1) = names(k) + ": nothing changes in time"; %#ok<AGROW>
+                end
+            end
+            if count == 0
+                problems(end+1) = "no transient case";
+            end
+        end
+
+        function problems = spreadProblems(spread, list)
+            % One case, the baseline case of the list under another name.
+            problems = strings(1, 0);
+            if numel(spread) ~= 1
+                problems(end+1) = "not one case";
+                return
+            end
+            index = find(FourFieldCaseListTest.names(list) == "ffd_baseline", 1);
+            if isempty(index)
+                problems(end+1) = "no case ffd_baseline";
+            elseif ~isequal(rmfield(spread{1}, 'name'), rmfield(list{index}, 'name'))
+                problems(end+1) = "not the inputs of ffd_baseline";
+            end
+        end
+
+    end
+
+    methods (Test)
+
+        function testNamesAndSolver(testCase)
+            testCase.verifyEmpty(FourFieldCaseListTest.nameProblems(testCase.list));
+            testCase.verifyEmpty(FourFieldCaseListTest.nameProblems(testCase.spread));
+            broken = testCase.list;
+            broken{2}.name = broken{1}.name;
+            testCase.verifyNotEmpty(FourFieldCaseListTest.nameProblems(broken));
+        end
+
+        function testWallLayouts(testCase)
+            testCase.verifyEmpty(FourFieldCaseListTest.wallProblems(testCase.list));
+            broken = testCase.list;
+            broken{1}.geometry = struct('PERIM', [0.01 0.01]);
+            testCase.verifyNotEmpty(FourFieldCaseListTest.wallProblems(broken));
+        end
+
+        function testTheDefaultDropModelIsACase(testCase)
+            testCase.verifyEmpty(FourFieldCaseListTest.defaultDropProblems(testCase.list));
+            broken = testCase.list;
+            index = find(FourFieldCaseListTest.names(broken) == "ffd_drop_slip", 1);
+            broken{index}.model.MOMENTDROP = 'FULL';
+            testCase.verifyNotEmpty(FourFieldCaseListTest.defaultDropProblems(broken));
+        end
+
+        function testTheTransientCasesChangeInTime(testCase)
+            testCase.verifyEmpty(FourFieldCaseListTest.transientProblems(testCase.list));
+            broken = testCase.list;
+            index = find(FourFieldCaseListTest.names(broken) == "ffd_tr_power_step", 1);
+            broken{index} = rmfield(broken{index}, 'boundaryConditions');
+            testCase.verifyNotEmpty(FourFieldCaseListTest.transientProblems(broken));
+        end
+
+        function testTheSpreadCaseIsTheBaseline(testCase)
+            testCase.verifyEmpty(FourFieldCaseListTest.spreadProblems( ...
+                testCase.spread, testCase.list));
+            broken = testCase.spread;
+            broken{1}.bcFile = 'other.inp';
+            testCase.verifyNotEmpty(FourFieldCaseListTest.spreadProblems( ...
+                broken, testCase.list));
+        end
+
+        function testTheListsPassTheCaseListValidation(testCase)
+            root = fullfile(fileparts(mfilename('fullpath')), '..', ...
+                'upstream', 'openstream');
+            testCase.assumeTrue(isfolder(root), 'upstream code is not checked out');
+            import matlab.unittest.fixtures.PathFixture
+            testCase.applyFixture(PathFixture(root));
+            validateCaseList(testCase.list, root);
+            validateCaseList(testCase.spread, root);
+        end
+
+    end
+
+end
