@@ -1,5 +1,5 @@
 runner diagnostics (plain Python, no MATLAB)
-HOME for this run: a throwaway folder (/tmp/diagnostics-home-obzqsbo8)
+HOME for this run: a throwaway folder (/tmp/diagnostics-home-xe1p5ywp)
 
 == python
 python: 3.13.18 (main, Oct 26 2026, 14:20:56) [GCC 13.3.0]
@@ -11,7 +11,7 @@ machine: x86_64
 Linux runnervmdxvd2 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
 
 == processor
-model name	: Intel(R) Xeon(R) 6973P-C
+model name	: INTEL(R) XEON(R) PLATINUM 8573C
 flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq vmx ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch tpr_shadow ept vpid ept_ad fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves user_shstk avx_vnni avx512_bf16 vnmi avx512vbmi umip waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid cldemote movdiri movdir64b fsrm serialize tsxldtrk ibt amx_bf16 avx512_fp16 amx_tile amx_int8 arch_capabilities
 
 == C library
@@ -162,7 +162,7 @@ TMAX: 0x1.f400000000000p+10  2000.0
 PTRIPLE: 0x1.31d3d0840ab88p+9  611.6548008968684
 
 == tables
-tables built by this run, under /tmp/diagnostics-home-obzqsbo8/.CoolProp (relative path, bytes, sha256):
+tables built by this run, under /tmp/diagnostics-home-xe1p5ywp/.CoolProp (relative path, bytes, sha256):
   Tables/HelmholtzEOSBackend(Water[1.0000000000])/phase_envelope.bin.z  149  7bdd0157aca94092fb995bd11d26098cb51ee41efcb309371498624c54b32aae
   Tables/HelmholtzEOSBackend(Water[1.0000000000])/pure_saturation.bin.z  198215  16704fc3b19621009c58c84c9983f7e6c42d14127d89bf5dfa65e37026df92b8
   Tables/HelmholtzEOSBackend(Water[1.0000000000])/single_phase_logpT.bin.z  8745100  b0f47628fd8b36b9b97babf7802950538d79c0718aabc414a58daf247e8c207a
