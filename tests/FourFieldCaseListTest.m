@@ -1,19 +1,23 @@
 classdef FourFieldCaseListTest < matlab.unittest.TestCase
-    %FOURFIELDCASELISTTEST Checks of the case lists of the targets four-field
-    % (cases/four-field.json) and four-field-spread
-    % (cases/four-field-spread.json): the cases are cases of the four-field
+    %FOURFIELDCASELISTTEST Checks of the case lists of the targets four-field,
+    % four-field-2, four-field-3 and four-field-wallisthick (one request, split
+    % so that each run stays inside the time limit of a job) and
+    % four-field-spread: the cases are cases of the four-field
     % solver with unique names, every wall layout keeps the total perimeter of
     % the one-wall channel and power fractions that add up to one, the default
     % drop model is among the cases, every transient case has a changing
     % boundary condition, and the spread case is the baseline case under
-    % another name. Where upstream's code is on the path (the tests job checks
-    % it out), both lists also pass validateCaseList.
+    % another name. The case with the vapor friction WALLISTHICK is alone in its
+    % list, and the transient cases are together in the third one. Where
+    % upstream's code is on the path (the tests job checks it out), the lists
+    % also pass validateCaseList.
     %
     % Each check is a function of a list, run on the real list and on the same
     % list with one fault, so that the check is seen to fail.
 
     properties
         list
+        parts
         spread
     end
 
@@ -23,7 +27,13 @@ classdef FourFieldCaseListTest < matlab.unittest.TestCase
             import matlab.unittest.fixtures.PathFixture
             here = fileparts(mfilename('fullpath'));
             testCase.applyFixture(PathFixture(fullfile(here, '..', 'matlab')));
-            testCase.list = FourFieldCaseListTest.read('four-field.json');
+            files = ["four-field.json" "four-field-2.json" ...
+                "four-field-3.json" "four-field-wallisthick.json"];
+            testCase.parts = cell(1, numel(files));
+            for k = 1:numel(files)
+                testCase.parts{k} = FourFieldCaseListTest.read(files(k));
+            end
+            testCase.list = [testCase.parts{:}];
             testCase.spread = FourFieldCaseListTest.read('four-field-spread.json');
         end
 
@@ -130,6 +140,25 @@ classdef FourFieldCaseListTest < matlab.unittest.TestCase
             end
         end
 
+        function problems = splitProblems(parts)
+            % The fourth list is the WALLISTHICK case alone, and the third one
+            % holds the transient cases and no other.
+            problems = strings(1, 0);
+            if numel(parts{4}) ~= 1 ...
+                    || FourFieldCaseListTest.names(parts{4}) ~= "ffd_vaporfric_wallisthick"
+                problems(end+1) = "the fourth list is not the one WALLISTHICK case";
+            end
+            for p = 1:4
+                names = FourFieldCaseListTest.names(parts{p});
+                transient = startsWith(names, "ffd_tr_");
+                if p == 3 && ~all(transient)
+                    problems(end+1) = "a steady case in the transient list"; %#ok<AGROW>
+                elseif p ~= 3 && any(transient)
+                    problems(end+1) = "a transient case outside its list"; %#ok<AGROW>
+                end
+            end
+        end
+
         function problems = spreadProblems(spread, list)
             % One case, the baseline case of the list under another name.
             problems = strings(1, 0);
@@ -178,6 +207,13 @@ classdef FourFieldCaseListTest < matlab.unittest.TestCase
             index = find(FourFieldCaseListTest.names(broken) == "ffd_tr_power_step", 1);
             broken{index} = rmfield(broken{index}, 'boundaryConditions');
             testCase.verifyNotEmpty(FourFieldCaseListTest.transientProblems(broken));
+        end
+
+        function testTheSplitOfTheRequest(testCase)
+            testCase.verifyEmpty(FourFieldCaseListTest.splitProblems(testCase.parts));
+            broken = testCase.parts;
+            broken{2} = [broken{2} broken{3}(1)];
+            testCase.verifyNotEmpty(FourFieldCaseListTest.splitProblems(broken));
         end
 
         function testTheSpreadCaseIsTheBaseline(testCase)

@@ -66,15 +66,20 @@ function runTarget(target)
 %     same way as "three-field";
 %   - "four-field": the cases of cases/four-field.json for the four-field
 %     solver (the tutorial's model sets, the base film, wave and drop momentum,
-%     onset, thickness, frequency, entrainment, deposition, friction and drag
-%     switches, convergence limits, operating conditions, several walls and
-%     transient runs), run with ContinueOnError and FourFieldExports (see
+%     onset, thickness, frequency, entrainment, deposition and friction
+%     switches), run with ContinueOnError and FourFieldExports (see
 %     fourFieldDerivedOptions);
+%   - "four-field-2", "four-field-3" and "four-field-wallisthick": the rest of
+%     the request of "four-field", run the same way and split so that each run
+%     stays inside the time limit of a job: the steady cases from the drag
+%     switches to several walls, the transient cases, and alone the case with
+%     the vapor friction WALLISTHICK, which ran more than three hours without
+%     finishing;
 %   - "four-field-spread": the one case of cases/four-field-spread.json, the
 %     standard four-field run, run the same way; each run of the target saves
 %     to results/four-field-spread/run-<GITHUB_RUN_ID>, so that runs on
 %     different machines are kept side by side.
-%     The eleven last targets record a failing case in failures.json and go on
+%     The fourteen last targets record a failing case in failures.json and go on
 %     (see runCases).
 %
 %   The accepted names are listed by knownTargets, and every one of them has
@@ -146,6 +151,18 @@ switch target
     case "four-field"
         runCases("cases/four-field.json", "upstream/openstream", ...
             "results/four-field", ContinueOnError = true, ...
+            FourFieldExports = true);
+    case "four-field-2"
+        runCases("cases/four-field-2.json", "upstream/openstream", ...
+            "results/four-field-2", ContinueOnError = true, ...
+            FourFieldExports = true);
+    case "four-field-3"
+        runCases("cases/four-field-3.json", "upstream/openstream", ...
+            "results/four-field-3", ContinueOnError = true, ...
+            FourFieldExports = true);
+    case "four-field-wallisthick"
+        runCases("cases/four-field-wallisthick.json", "upstream/openstream", ...
+            "results/four-field-wallisthick", ContinueOnError = true, ...
             FourFieldExports = true);
     case "four-field-spread"
         runCases("cases/four-field-spread.json", "upstream/openstream", ...

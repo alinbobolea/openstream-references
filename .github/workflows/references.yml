@@ -25,6 +25,9 @@ on:
           - three-field-2
           - four-field
           - four-field-spread
+          - four-field-2
+          - four-field-3
+          - four-field-wallisthick
           - fluid-diagnostic
         default: tutorial1
 
