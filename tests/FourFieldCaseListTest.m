@@ -1,14 +1,16 @@
 classdef FourFieldCaseListTest < matlab.unittest.TestCase
     %FOURFIELDCASELISTTEST Checks of the case lists of the targets four-field,
-    % four-field-2, four-field-3 and four-field-wallisthick (one request, split
-    % so that each run stays inside the time limit of a job) and
-    % four-field-spread: the cases are cases of the four-field
+    % four-field-2, four-field-3, four-field-wallisthick and
+    % four-field-wallisthick-full (one request, split so that each run stays
+    % inside the time limit of a job) and four-field-spread: the cases are
+    % cases of the four-field
     % solver with unique names, every wall layout keeps the total perimeter of
     % the one-wall channel and power fractions that add up to one, the default
     % drop model is among the cases, every transient case has a changing
     % boundary condition, and the spread case is the baseline case under
-    % another name. The case with the vapor friction WALLISTHICK is alone in its
-    % list, and the transient cases are together in the third one. Where
+    % another name. The case with the vapor friction WALLISTHICK is alone in the
+    % fifth list, the fourth holds the same case stopped after three pseudo-time
+    % steps, and the transient cases are together in the third one. Where
     % upstream's code is on the path (the tests job checks it out), the lists
     % also pass validateCaseList.
     %
@@ -28,7 +30,8 @@ classdef FourFieldCaseListTest < matlab.unittest.TestCase
             here = fileparts(mfilename('fullpath'));
             testCase.applyFixture(PathFixture(fullfile(here, '..', 'matlab')));
             files = ["four-field.json" "four-field-2.json" ...
-                "four-field-3.json" "four-field-wallisthick.json"];
+                "four-field-3.json" "four-field-wallisthick.json" ...
+                "four-field-wallisthick-full.json"];
             testCase.parts = cell(1, numel(files));
             for k = 1:numel(files)
                 testCase.parts{k} = FourFieldCaseListTest.read(files(k));
@@ -141,14 +144,23 @@ classdef FourFieldCaseListTest < matlab.unittest.TestCase
         end
 
         function problems = splitProblems(parts)
-            % The fourth list is the WALLISTHICK case alone, and the third one
-            % holds the transient cases and no other.
+            % The fifth list is the WALLISTHICK case alone, the fourth is that
+            % case stopped after three steps, and the third one holds the
+            % transient cases and no other.
             problems = strings(1, 0);
-            if numel(parts{4}) ~= 1 ...
-                    || FourFieldCaseListTest.names(parts{4}) ~= "ffd_vaporfric_wallisthick"
-                problems(end+1) = "the fourth list is not the one WALLISTHICK case";
+            short = "ffd_vaporfric_wallisthick_short";
+            full = "ffd_vaporfric_wallisthick";
+            if numel(parts{4}) ~= 1 || numel(parts{5}) ~= 1 ...
+                    || FourFieldCaseListTest.names(parts{4}) ~= short ...
+                    || FourFieldCaseListTest.names(parts{5}) ~= full
+                problems(end+1) = "the last two lists are not the WALLISTHICK cases";
+            elseif ~isfield(parts{4}{1}, 'options') ...
+                    || parts{4}{1}.options.SSMAXITER ~= 3 ...
+                    || ~isequal(rmfield(parts{4}{1}, {'name', 'options'}), ...
+                        rmfield(parts{5}{1}, 'name'))
+                problems(end+1) = "the short case is not the full one stopped after three steps";
             end
-            for p = 1:4
+            for p = 1:numel(parts)
                 names = FourFieldCaseListTest.names(parts{p});
                 transient = startsWith(names, "ffd_tr_");
                 if p == 3 && ~all(transient)
@@ -213,6 +225,9 @@ classdef FourFieldCaseListTest < matlab.unittest.TestCase
             testCase.verifyEmpty(FourFieldCaseListTest.splitProblems(testCase.parts));
             broken = testCase.parts;
             broken{2} = [broken{2} broken{3}(1)];
+            testCase.verifyNotEmpty(FourFieldCaseListTest.splitProblems(broken));
+            broken = testCase.parts;
+            broken{4}{1}.options.SSMAXITER = 30;
             testCase.verifyNotEmpty(FourFieldCaseListTest.splitProblems(broken));
         end
 

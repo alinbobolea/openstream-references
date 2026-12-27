@@ -155,6 +155,11 @@ classdef RunTargetTest < matlab.unittest.TestCase
                         "upstream/openstream" "results/four-field-wallisthick" ...
                         "ContinueOnError" string(true) ...
                         "FourFieldExports" string(true)]};
+                case "four-field-wallisthick-full"
+                    calls = {'runCases', ["cases/four-field-wallisthick-full.json" ...
+                        "upstream/openstream" "results/four-field-wallisthick-full" ...
+                        "ContinueOnError" string(true) ...
+                        "FourFieldExports" string(true)]};
                 case "four-field-spread"
                     % stubTheExporters sets the run identifier to 42.
                     calls = {'runCases', ["cases/four-field-spread.json" ...
@@ -413,7 +418,7 @@ classdef RunTargetTest < matlab.unittest.TestCase
                     "mixture-options-2" "edge-cases" "two-fluid-options" "two-fluid-walls" ...
                     "three-field" "three-field-2" "four-field" "four-field-spread" ...
                     "four-field-2" "four-field-3" "four-field-wallisthick" ...
-                    "fluid-diagnostic"]
+                    "four-field-wallisthick-full" "fluid-diagnostic"]
                 testCase.verifyTrue(ismember(name, names), char(name));
             end
         end
@@ -422,7 +427,7 @@ classdef RunTargetTest < matlab.unittest.TestCase
             names = knownTargets();
             testCase.verifyTrue(ismember("extension", names));
             testCase.verifyTrue(ismember("input-fixture-windows", names));
-            testCase.verifyEqual(numel(names), 21);
+            testCase.verifyEqual(numel(names), 22);
         end
 
         function testExtensionTargetCallsBothExportersInOrder(testCase)

@@ -69,17 +69,18 @@ function runTarget(target)
 %     onset, thickness, frequency, entrainment, deposition and friction
 %     switches), run with ContinueOnError and FourFieldExports (see
 %     fourFieldDerivedOptions);
-%   - "four-field-2", "four-field-3" and "four-field-wallisthick": the rest of
-%     the request of "four-field", run the same way and split so that each run
-%     stays inside the time limit of a job: the steady cases from the drag
-%     switches to several walls, the transient cases, and alone the case with
-%     the vapor friction WALLISTHICK, which ran more than three hours without
-%     finishing;
+%   - "four-field-2", "four-field-3", "four-field-wallisthick" and
+%     "four-field-wallisthick-full": the rest of the request of "four-field",
+%     run the same way and split so that each run stays inside the time limit
+%     of a job: the steady cases from the drag switches to several walls, the
+%     transient cases, the case with the vapor friction WALLISTHICK stopped
+%     after three pseudo-time steps, and that case run to its end, which in a
+%     run of all cases had not finished after more than three hours;
 %   - "four-field-spread": the one case of cases/four-field-spread.json, the
 %     standard four-field run, run the same way; each run of the target saves
 %     to results/four-field-spread/run-<GITHUB_RUN_ID>, so that runs on
 %     different machines are kept side by side.
-%     The fourteen last targets record a failing case in failures.json and go on
+%     The fifteen last targets record a failing case in failures.json and go on
 %     (see runCases).
 %
 %   The accepted names are listed by knownTargets, and every one of them has
@@ -163,6 +164,10 @@ switch target
     case "four-field-wallisthick"
         runCases("cases/four-field-wallisthick.json", "upstream/openstream", ...
             "results/four-field-wallisthick", ContinueOnError = true, ...
+            FourFieldExports = true);
+    case "four-field-wallisthick-full"
+        runCases("cases/four-field-wallisthick-full.json", "upstream/openstream", ...
+            "results/four-field-wallisthick-full", ContinueOnError = true, ...
             FourFieldExports = true);
     case "four-field-spread"
         runCases("cases/four-field-spread.json", "upstream/openstream", ...

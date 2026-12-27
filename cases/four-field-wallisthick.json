@@ -1,6 +1,6 @@
 [
   {
-    "name": "ffd_vaporfric_wallisthick",
+    "name": "ffd_vaporfric_wallisthick_short",
     "solver": "Solvers.FourField.FourFieldSolver",
     "modelFile": "models.inp",
     "modelID": "TUTORIAL1",
@@ -11,6 +11,9 @@
     "bcFile": "tutorial1.inp",
     "model": {
       "VAPORFRIC": "WALLISTHICK"
+    },
+    "options": {
+      "SSMAXITER": 3
     }
   }
 ]

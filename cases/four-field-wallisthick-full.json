@@ -1,0 +1,16 @@
+[
+  {
+    "name": "ffd_vaporfric_wallisthick",
+    "solver": "Solvers.FourField.FourFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "model": {
+      "VAPORFRIC": "WALLISTHICK"
+    }
+  }
+]

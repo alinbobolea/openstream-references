@@ -84,7 +84,8 @@ workflow** also runs one target and opens a pull request with the results:
 | `four-field` | `cases/four-field.json`: input-file cases for the four-field solver on a TUTORIAL1 variant: the model sets of the tutorial of the solver, the momentum, onset, thickness, frequency, entrainment, deposition and friction switches. A failing case is recorded and the run goes on | `results/four-field/` |
 | `four-field-2` | `cases/four-field-2.json`: the steady cases of the same request that follow those of `four-field`: drag, convergence and operating conditions and two, three and five walls. The request is split so that each run stays inside the time limit of a job | `results/four-field-2/` |
 | `four-field-3` | `cases/four-field-3.json`: the transient cases of the same request | `results/four-field-3/` |
-| `four-field-wallisthick` | `cases/four-field-wallisthick.json`: the case of the same request with the vapor friction `WALLISTHICK`, alone, because it ran more than three hours without finishing | `results/four-field-wallisthick/` |
+| `four-field-wallisthick` | `cases/four-field-wallisthick.json`: the case of the same request with the vapor friction `WALLISTHICK`, stopped after three pseudo-time steps | `results/four-field-wallisthick/` |
+| `four-field-wallisthick-full` | `cases/four-field-wallisthick-full.json`: the same case run to its end, alone, because in a run of all cases it had not finished after more than three hours | `results/four-field-wallisthick-full/` |
 | `four-field-spread` | `cases/four-field-spread.json`: the standard four-field run alone, for measuring how much its values differ between runner machines: each run of the target saves to its own folder, named by the run | `results/four-field-spread/run-<run id>/` |
 | `fluid-diagnostic` | `cases/fluid-diagnostic.json`: the names of 17 cases of the semantics fixture that call the fluid property methods. `runFluidDiagnostic` runs them twice in one MATLAB process whose home folder is new and empty, writes every value as the hexadecimal digits of the double (`values.txt`), and, through the Python interface of that process, the version and build of CoolProp, the values of the fluid property class's sequence for the pressures of the cases with the tabulated and with the exact backend, the interpolation table files the process built (copied to `tables/`), the files mapped into the process, the environment variables that change library loading and the rounding mode (`process-diagnostics.txt`, from `support/processDiagnostics.py`); it is the same sequence as the runner diagnostics, so the two files can be compared | `results/fluid-diagnostic/` |
 
@@ -304,7 +305,7 @@ its record is in the fields `elseif*` of the same struct.
 
 `runCases` and `runDatasetCases` stop at the first case that errors, unless they are
 called with `ContinueOnError = true`, as the targets `mixture-options`, `mixture-options-2`, `edge-cases`, `two-fluid-options`, `two-fluid-walls`,
-`three-field`, `three-field-2`, `four-field`, `four-field-2`, `four-field-3`, `four-field-wallisthick`, `four-field-spread`, `bennett1967` and `groeneveld2019` do. A case whose solve or export errors is then recorded and the
+`three-field`, `three-field-2`, `four-field`, `four-field-2`, `four-field-3`, `four-field-wallisthick`, `four-field-wallisthick-full`, `four-field-spread`, `bennett1967` and `groeneveld2019` do. A case whose solve or export errors is then recorded and the
 run goes on: `failures.json` in the results folder lists, for each failed case, its
 `name`, the `identifier` and `message` of the error and `where` it was raised (an empty
 list `[]` when no case failed), and the input files of the failed case are copied to
