@@ -454,7 +454,7 @@ classdef RunTargetTest < matlab.unittest.TestCase
             names = knownTargets();
             testCase.verifyTrue(ismember("extension", names));
             testCase.verifyTrue(ismember("input-fixture-windows", names));
-            testCase.verifyEqual(numel(names), 22);
+            testCase.verifyEqual(numel(names), 33);
         end
 
         function testExtensionTargetCallsBothExportersInOrder(testCase)
