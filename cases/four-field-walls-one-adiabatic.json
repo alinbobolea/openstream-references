@@ -1,0 +1,41 @@
+[
+  {
+    "name": "ffd_walls_3_one_adiabatic",
+    "solver": "Solvers.FourField.FourFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL1",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "geometry": {
+      "PERIM": [
+        0.0092,
+        0.0092,
+        0.0092
+      ]
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          0.5,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  }
+]

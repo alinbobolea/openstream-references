@@ -1,0 +1,79 @@
+[
+  {
+    "name": "ffd_tr_power_step_defaults",
+    "solver": "Solvers.FourField.FourFieldSolver",
+    "modelFile": "models.inp",
+    "modelID": "TUTORIAL5A",
+    "optionsFile": "options.inp",
+    "optionsID": "DEFAULT",
+    "geometryFile": "geom.inp",
+    "geometryID": "TUTORIAL1",
+    "bcFile": "tutorial1.inp",
+    "options": {
+      "TIMEINTERP": "linear",
+      "TSTEP": 0.25
+    },
+    "boundaryConditions": [
+      {
+        "TIME": 0.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "TIME": 2.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 87500.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "TIME": 4.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 120000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "TIME": 6.0,
+        "PRESSURE": 6000000.0,
+        "HIN": 1139400.0,
+        "MFLOW": 0.07,
+        "POWER": 120000.0,
+        "WMESH": [
+          3.5,
+          2.0
+        ],
+        "WPOWER": [
+          1.0,
+          0.0
+        ]
+      }
+    ]
+  }
+]

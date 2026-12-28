@@ -26,9 +26,20 @@ on:
           - four-field
           - four-field-spread
           - four-field-2
-          - four-field-3
+          - four-field-tr-tutorial
+          - four-field-tr-power-step
+          - four-field-tr-flow-ramp
+          - four-field-tr-power-step-defaults
+          - four-field-tr-walls-2-power-step
           - four-field-wallisthick
           - four-field-wallisthick-full
+          - four-field-walls-short
+          - four-field-walls-heat-on-2
+          - four-field-walls-one-adiabatic
+          - four-field-walls-heat-on-1
+          - four-field-walls-equilibrium-base
+          - four-field-walls-posfilm-off
+          - four-field-settling
           - fluid-diagnostic
         default: tutorial1
 
