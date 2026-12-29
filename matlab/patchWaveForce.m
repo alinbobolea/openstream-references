@@ -12,7 +12,7 @@ arguments
 end
 
 guard = 'if ~solveINIT && zIdx <= 5, ';
-position = '[tIdx zIdx itr], wave(tIdx), drop(tIdx), mix(tIdx)';
+position = '[tIdx zIdx itr], wave(tIdx), base(tIdx), drop(tIdx), mix(tIdx)';
 text = fileread(solveFile);
 text = insertAfterLine(text, 'for itr = 1:options.MAXITER', ...
     [guard 'waveForceLog(''start'', ' position '); end']);

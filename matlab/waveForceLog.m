@@ -1,7 +1,7 @@
-function waveForceLog(kind, position, wave, drop, mix, terms)
+function waveForceLog(kind, position, wave, base, drop, mix, terms)
 %WAVEFORCELOG Append one line about the wave momentum equation of one node.
 %
-%   WAVEFORCELOG(KIND, POSITION, WAVE, DROP, MIX) appends the wave velocity,
+%   WAVEFORCELOG(KIND, POSITION, WAVE, BASE, DROP, MIX) appends the wave velocity,
 %   flow and frequency and the base film velocity of the node to the file
 %   named by the application data waveForceLogFile. POSITION is
 %   [time step, node, point iteration]. With KIND 'force' and TERMS =
@@ -10,7 +10,6 @@ function waveForceLog(kind, position, wave, drop, mix, terms)
 %   total computed again, and the new velocity before and after it is bounded.
 
 z = position(2);
-base = wave.film.base;
 names = ["U" "W" "FREQUENCY" "baseU"];
 values = {wave.U(z, 1), wave.W(z, 1), wave.FREQUENCY(z, 1), base.U(z, 1)};
 if strcmp(kind, 'force')
