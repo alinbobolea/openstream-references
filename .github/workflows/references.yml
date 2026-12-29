@@ -41,6 +41,7 @@ on:
           - four-field-walls-posfilm-off
           - four-field-settling
           - fluid-diagnostic
+          - four-field-wave-diagnostic
         default: tutorial1
 
 jobs:

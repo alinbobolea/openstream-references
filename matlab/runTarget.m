@@ -87,8 +87,12 @@ function runTarget(target)
 %     standard four-field run, run the same way; each run of the target saves
 %     to results/four-field-spread/run-<GITHUB_RUN_ID>, so that runs on
 %     different machines are kept side by side.
-%     The twenty-six last targets record a failing case in failures.json and go on
-%     (see runCases).
+%     The twenty-six last targets above record a failing case in
+%     failures.json and go on (see runCases).
+%   - "four-field-wave-diagnostic": the case of
+%     cases/four-field-tr-flow-ramp.json again, on a copy of upstream that
+%     logs the wave momentum equation of the first nodes in every point
+%     iteration (runWaveForceDiagnostic).
 %
 %   The accepted names are listed by knownTargets, and every one of them has
 %   a case below. Any other target errors with References:UnknownTarget,
@@ -228,6 +232,9 @@ switch target
         runFluidDiagnostic("cases/fluid-diagnostic.json", ...
             "cases/semantics-fixture.json", "upstream/openstream", ...
             "results/fluid-diagnostic");
+    case "four-field-wave-diagnostic"
+        runWaveForceDiagnostic("cases/four-field-tr-flow-ramp.json", ...
+            "upstream/openstream", "results/four-field-wave-diagnostic");
 end
 
 end
